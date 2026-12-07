@@ -3,10 +3,12 @@
 ## Priorités actuelles
 
 1. Traduire les décisions du 24/11 en dictionnaire de données et diagramme du premier parcours. Champs, catalogues et accès sont centralisés en [section 3.1 de la documentation technique](documentation_technique.md#31-créer-son-profil) ; ne pas rouvrir les choix validés.
-2. Vérifier le moteur/version local avant exécution SQL, puis avancer par petits blocs avec Steve : schéma, PDO, inscription, vérification e-mail, authentification, sauvegarde et relecture du profil connecté. Les questions Azraël seront confirmées avant les choix propres à cet hébergement ; l'envoi des e-mails sera défini lors de sa construction. Elles ne bloquent pas le dictionnaire ni le diagramme. L'inscription ne sera pas complète avant vérification effective de l'e-mail.
+2. Environnement local confirmé le 24/11 (voir le journal) ; avancer par petits blocs avec Steve : schéma, PDO, inscription, vérification e-mail, authentification, sauvegarde et relecture du profil connecté. Les questions Azraël seront confirmées avant les choix propres à cet hébergement ; l'envoi des e-mails sera défini lors de sa construction. Elles ne bloquent pas le dictionnaire ni le diagramme. L'inscription ne sera pas complète avant vérification effective de l'e-mail.
 3. Reprendre l’édition sur place une fois la sauvegarde de profil opérationnelle. Raccorder les actions AJAX des demandes lorsque PHP pourra les autoriser et enregistrer leurs changements d’état. La notification d’acceptation reste dans le lot 2.
 
 La passe JavaScript du 12/11 est terminée. Les suites de la revue HTML/CSS et la mise en forme du retour de robustesse restent reportées.
+
+**Après le premier passage SQL — décision du 26/11/2026.** Prévoir une réduction documentaire après création et vérification du schéma initial : README limité à l'essentiel, plan centré sur les étapes restantes, journal synthétisé avec archivage des détails historiques utiles, et relecture d'AGENTS.md. Proposer d'abord une répartition conserver/regrouper/archiver/supprimer. Garder la documentation technique comme référence fonctionnelle, préserver les Mermaid utiles, les décisions, les limites de vérification et la méthode pédagogique. Aucun nettoyage de fond avant ce jalon.
 
 ## 1. Objectif général
 
