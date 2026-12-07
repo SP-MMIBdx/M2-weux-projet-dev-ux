@@ -82,3 +82,27 @@ VALUES
     ('bons-plans', 'Bons plans étudiants'),
     ('aides', 'Aides disponibles pour les étudiants');
 
+-- Crée les comptes et les champs de profil associés.
+CREATE TABLE users (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    username VARCHAR(24) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(7) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    email_verified_at DATETIME DEFAULT NULL,
+    mentor_approved_at DATETIME DEFAULT NULL,
+    mentor_profile_hidden BOOLEAN NOT NULL DEFAULT FALSE,
+    display_name VARCHAR(60) DEFAULT NULL,
+    university_city_id INT UNSIGNED DEFAULT NULL,
+    studies VARCHAR(150) DEFAULT NULL,
+    country_of_origin VARCHAR(100) DEFAULT NULL,
+    description VARCHAR(500) DEFAULT NULL,
+    contact_email VARCHAR(254) DEFAULT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uq_users_username UNIQUE (username),
+    CONSTRAINT uq_users_email UNIQUE (email),
+    CONSTRAINT chk_users_role CHECK (role IN ('student', 'mentor')),
+    CONSTRAINT fk_users_university_city
+        FOREIGN KEY (university_city_id) REFERENCES university_cities (id)
+        ON DELETE RESTRICT
+) ENGINE = InnoDB;
