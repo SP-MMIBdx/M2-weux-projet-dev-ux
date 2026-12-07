@@ -61,3 +61,24 @@ VALUES
     ('culture', 'Culture'),
     ('musique', 'Musique'),
     ('etudes', 'Études');
+
+-- Crée le catalogue commun des catégories d’accompagnement.
+CREATE TABLE support_categories (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    code VARCHAR(40) NOT NULL,
+    label VARCHAR(100) NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uq_support_categories_code UNIQUE (code)
+) ENGINE = InnoDB;
+
+-- Ajoute les catégories communes aux besoins et à l’aide proposée.
+INSERT INTO support_categories (code, label)
+VALUES
+    ('vie-sociale', 'Vie sociale et rencontres'),
+    ('etudes', 'Études et fonctionnement de l’université'),
+    ('demarches', 'Démarches administratives'),
+    ('transports', 'Transports'),
+    ('sorties-culturelles', 'Sorties et activités culturelles'),
+    ('bons-plans', 'Bons plans étudiants'),
+    ('aides', 'Aides disponibles pour les étudiants');
+
