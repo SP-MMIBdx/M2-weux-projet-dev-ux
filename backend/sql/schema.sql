@@ -15,3 +15,9 @@ CREATE TABLE university_cities (
     CONSTRAINT uq_university_cities_code UNIQUE (code)
 ) ENGINE = InnoDB;
 
+-- Ajoute les villes universitaires du premier déploiement.
+INSERT INTO university_cities (code, label)
+VALUES
+    ('poitiers', 'Poitiers'),
+    ('bordeaux', 'Bordeaux'),
+    ('paris', 'Paris');
