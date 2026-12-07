@@ -1,3 +1,4 @@
--- Futur schéma relationnel MySQL / MariaDB.
--- Les tables et contraintes seront écrites après validation du modèle.
--- Ce fichier ne contient actuellement aucune instruction SQL exécutable.
+-- Crée la base locale de développement de Binô.
+CREATE DATABASE bino
+    DEFAULT CHARACTER SET utf8mb4
+    DEFAULT COLLATE utf8mb4_unicode_ci;
