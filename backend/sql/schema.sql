@@ -21,3 +21,24 @@ VALUES
     ('poitiers', 'Poitiers'),
     ('bordeaux', 'Bordeaux'),
     ('paris', 'Paris');
+
+-- Crée le catalogue des langues proposées dans les profils.
+CREATE TABLE languages (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    code VARCHAR(40) NOT NULL,
+    label VARCHAR(100) NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uq_languages_code UNIQUE (code)
+) ENGINE = InnoDB;
+
+-- Ajoute les langues proposées dans la première version.
+INSERT INTO languages (code, label)
+VALUES
+    ('fr', 'Français'),
+    ('en', 'Anglais'),
+    ('es', 'Espagnol'),
+    ('ar', 'Arabe'),
+    ('de', 'Allemand'),
+    ('it', 'Italien'),
+    ('pt', 'Portugais'),
+    ('cmn', 'Mandarin');
