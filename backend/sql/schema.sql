@@ -42,3 +42,22 @@ VALUES
     ('it', 'Italien'),
     ('pt', 'Portugais'),
     ('cmn', 'Mandarin');
+
+-- Crée le catalogue des centres d’intérêt.
+CREATE TABLE interests (
+    id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    code VARCHAR(40) NOT NULL,
+    label VARCHAR(100) NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uq_interests_code UNIQUE (code)
+) ENGINE = InnoDB;
+
+-- Ajoute les centres d’intérêt proposés dans le formulaire de profil.
+INSERT INTO interests (code, label)
+VALUES
+    ('sport', 'Sport'),
+    ('jeux-video', 'Jeux vidéo'),
+    ('sorties', 'Sorties'),
+    ('culture', 'Culture'),
+    ('musique', 'Musique'),
+    ('etudes', 'Études');
