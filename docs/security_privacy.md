@@ -8,7 +8,7 @@ Appliquer les points lorsque la fonctionnalité concernée existe. Il s’agit d
 
 Le [plan de développement](plan_dev.md) indique quand construire et vérifier les protections. Cette checklist rassemble les contrôles transversaux ; le [journal](dev_log.md) conserve leurs résultats, auteurs et limites, sans recopier toute la liste à chaque étape.
 
-Les pages PHP actuelles utilisent des inclusions et une présélection de rôle, avec données fictives et soumissions désactivées. Base, PDO, authentification, sessions, uploads et persistance ne sont pas implémentés. Leur absence n’est pas une validation de leur sécurité future.
+Les pages PHP utilisent des inclusions et une présélection de rôle, avec données fictives et soumissions désactivées. Le schéma initial existe localement (neuf tables) ; ses contrôles structurels ne remplacent pas les essais des contraintes ni un réimport complet. PDO, authentification, sessions, uploads et persistance applicative restent à construire. Voir le journal pour les vérifications datées.
 
 | Résultat de revue | À consigner pour le point concerné |
 | --- | --- |

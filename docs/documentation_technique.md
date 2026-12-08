@@ -4,7 +4,7 @@
 
 - **Titre de travail :** Binô (provisoire)
 - **Membres du groupe :** Alexandre, Ange, Steve
-- **Date de mise à jour du document :** 24/11/2026
+- **Date de mise à jour du document :** 08/12/2026
 - **Adresse :** https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux
 
 ### Pitch
@@ -15,7 +15,7 @@ Une application de parrainage destinée aux étudiants étrangers arrivant en Fr
 
 Ce document décrit le périmètre fonctionnel visé, les scénarios d’utilisation et les lots prévus ; il ne constitue pas un inventaire des fonctionnalités déjà implémentées.
 
-Au 24/11, les huit pages PHP présentent les parcours avec des données fictives. Les interactions JavaScript des formulaires sont implémentées. La création de compte et l’enregistrement de profils restent à réaliser. Le premier chantier serveur porte sur la validation, l’enregistrement et la relecture d’un profil, avant l’édition sur place et les actions AJAX de parrainage.
+Au 08/12, les huit pages PHP présentent les parcours avec des données fictives et des interactions JavaScript de formulaire. Le schéma initial de neuf tables est créé et contrôlé en structure localement ; son réimport complet et ses contraintes en action restent à tester. PDO, création de compte, authentification et sauvegarde des profils restent à construire avant l'édition sur place et les demandes AJAX.
 
 - [README](../README.md) : présentation du dépôt, état synthétique et lancement local.
 - [Plan de développement](plan_dev.md) : méthode de travail, étapes, avancement et décisions à revoir.
