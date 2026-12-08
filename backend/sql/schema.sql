@@ -106,3 +106,29 @@ CREATE TABLE users (
         FOREIGN KEY (university_city_id) REFERENCES university_cities (id)
         ON DELETE RESTRICT
 ) ENGINE = InnoDB;
+
+-- Relie chaque utilisateur aux langues qu’il a sélectionnées.
+CREATE TABLE user_languages (
+    user_id INT UNSIGNED NOT NULL,
+    language_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (user_id, language_id),
+    CONSTRAINT fk_user_languages_user
+        FOREIGN KEY (user_id) REFERENCES users (id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_user_languages_language
+        FOREIGN KEY (language_id) REFERENCES languages (id)
+        ON DELETE RESTRICT
+) ENGINE = InnoDB;
+
+-- Relie chaque utilisateur aux centres d’intérêt qu’il a sélectionnés.
+CREATE TABLE user_interests (
+    user_id INT UNSIGNED NOT NULL,
+    interest_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (user_id, interest_id),
+    CONSTRAINT fk_user_interests_user
+        FOREIGN KEY (user_id) REFERENCES users (id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_user_interests_interest
+        FOREIGN KEY (interest_id) REFERENCES interests (id)
+        ON DELETE RESTRICT
+) ENGINE = InnoDB;
