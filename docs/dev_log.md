@@ -1388,3 +1388,9 @@ Suites recommandées par l'agent, non implémentées :
 - Steve crée `users`. Les colonnes, valeurs par défaut et index uniques sur le nom d’utilisateur et l’e-mail sont contrôlés dans Structure. Les métadonnées confirment la présence de `chk_users_role` et la référence de `university_city_id` à `university_cities.id`. Les cas de rejet et de suppression restent à tester.
 - SQL saisi, vérifié et commité par Steve dans `backend/sql/schema.sql` jusqu’à `be283b1`. L’IA a proposé les blocs, relu les diffs et consigné les résultats communiqués. Aucun SQL exécuté par l’IA, aucun staging ni commit de sa part. Aucun réimport complet vérifié pendant la séance.
 - Séance arrêtée avant les tables de liaison. `user_languages` a été proposé sans exécution rapportée et ne figure pas dans le schéma versionné. Reprise avec cette table, puis les autres liaisons et les jetons de vérification. PDO, parcours PHP, Azraël et envoi des e-mails restent à traiter.
+
+### 08/12/2026 — Palette Lilas & Citron
+
+- À la demande de Steve, l’IA relève les variables du mode « Lilas & citron » dans Figma et remplace uniquement sept valeurs de couleur existantes dans le bloc `:root` de `style.css` : texte, fond, surfaces, boutons secondaires, bordures, actions et header/footer. Alias des icônes et couleurs de texte sur actions/header/footer conservés ; aucune règle de composant, dimension, animation, SVG ou interaction modifiée.
+- Steve ajuste ensuite `--color-button-secondary` de `#CFFF00` à `#D4FF00`, sur proposition de l’IA, pour accentuer la teinte citron. Valeur finale confirmée dans le diff local ; avatar et contours noirs spécifiques conservés conformément au périmètre CSS limité aux variables.
+- Relecture du diff et contrôle des espaces Git par l’IA ; aucun nouvel essai navigateur, responsive, clavier ou contraste réalisé par l’IA pour cette palette. Synthèse rédigée par l’IA à la demande de Steve ; historique conservé, staging et commit laissés à Steve.
