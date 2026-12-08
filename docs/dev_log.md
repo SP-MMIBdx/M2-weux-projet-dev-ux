@@ -1394,3 +1394,10 @@ Suites recommandées par l'agent, non implémentées :
 - À la demande de Steve, l’IA relève les variables du mode « Lilas & citron » dans Figma et remplace uniquement sept valeurs de couleur existantes dans le bloc `:root` de `style.css` : texte, fond, surfaces, boutons secondaires, bordures, actions et header/footer. Alias des icônes et couleurs de texte sur actions/header/footer conservés ; aucune règle de composant, dimension, animation, SVG ou interaction modifiée.
 - Steve ajuste ensuite `--color-button-secondary` de `#CFFF00` à `#D4FF00`, sur proposition de l’IA, pour accentuer la teinte citron. Valeur finale confirmée dans le diff local ; avatar et contours noirs spécifiques conservés conformément au périmètre CSS limité aux variables.
 - Relecture du diff et contrôle des espaces Git par l’IA ; aucun nouvel essai navigateur, responsive, clavier ou contraste réalisé par l’IA pour cette palette. Synthèse rédigée par l’IA à la demande de Steve ; historique conservé, staging et commit laissés à Steve.
+
+### 08/12/2026 — Tables de liaison et vérification de l’e-mail
+
+- Steve crée `user_languages`, `user_interests` et `user_support_categories` dans phpMyAdmin. Les vues Structure et Relation confirment les clés primaires composées et les références. `CASCADE` s’applique aux sélections lors de la suppression d’un utilisateur. `RESTRICT` protège chaque entrée de catalogue utilisée.
+- Steve crée `email_verification_tokens` et vérifie la clé primaire sur `user_id`, l’unicité de `token_hash`, le type `BINARY(32)` et la référence à `users.id` avec `ON DELETE CASCADE`. Un réimport complet et les tests de comportement des contraintes restent à effectuer.
+- Les quatre tables sont enregistrées par Steve dans `backend/sql/schema.sql` aux commits `cb51863` et `1776bd7`. L’IA a proposé les blocs, relu le schéma versionné et consigné les résultats phpMyAdmin transmis par Steve.
+- Prochain incrément : créer le compte MySQL local `bino_app`, définir ses privilèges, puis tester une connexion PDO avec la configuration privée. L’exécution de la commande de création du compte et les privilèges restent à confirmer.
