@@ -132,3 +132,28 @@ CREATE TABLE user_interests (
         FOREIGN KEY (interest_id) REFERENCES interests (id)
         ON DELETE RESTRICT
 ) ENGINE = InnoDB;
+
+-- Relie chaque utilisateur aux catégories d’accompagnement sélectionnées.
+CREATE TABLE user_support_categories (
+    user_id INT UNSIGNED NOT NULL,
+    support_category_id INT UNSIGNED NOT NULL,
+    PRIMARY KEY (user_id, support_category_id),
+    CONSTRAINT fk_user_support_categories_user
+        FOREIGN KEY (user_id) REFERENCES users (id)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_user_support_categories_category
+        FOREIGN KEY (support_category_id) REFERENCES support_categories (id)
+        ON DELETE RESTRICT
+) ENGINE = InnoDB;
+
+-- Stocke l’empreinte et la date d’expiration du jeton de vérification.
+CREATE TABLE email_verification_tokens (
+    user_id INT UNSIGNED NOT NULL,
+    token_hash BINARY(32) NOT NULL,
+    expires_at DATETIME NOT NULL,
+    PRIMARY KEY (user_id),
+    CONSTRAINT uq_email_verification_tokens_hash UNIQUE (token_hash),
+    CONSTRAINT fk_email_verification_tokens_user
+        FOREIGN KEY (user_id) REFERENCES users (id)
+        ON DELETE CASCADE
+) ENGINE = InnoDB;
