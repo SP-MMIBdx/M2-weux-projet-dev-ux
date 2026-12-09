@@ -4,7 +4,7 @@
 
 - **Titre de travail :** Binô (provisoire)
 - **Membres du groupe :** Alexandre, Ange, Steve
-- **Date de mise à jour du document :** 13/11/2026
+- **Date de mise à jour du document :** 08/12/2026
 - **Adresse :** https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux
 
 ### Pitch
@@ -15,7 +15,7 @@ Une application de parrainage destinée aux étudiants étrangers arrivant en Fr
 
 Ce document décrit le périmètre fonctionnel visé, les scénarios d’utilisation et les lots prévus ; il ne constitue pas un inventaire des fonctionnalités déjà implémentées.
 
-Au 13/11, la maquette PHP présente les parcours avec des données fictives. La création de compte et l’enregistrement de profils restent à implémenter. Le premier chantier serveur porte sur la validation, l’enregistrement et la relecture d’un profil, avant l’édition sur place et les actions AJAX de parrainage.
+Au 08/12, les huit pages PHP présentent les parcours avec des données fictives et des interactions JavaScript de formulaire. Le schéma initial de neuf tables est créé et contrôlé en structure localement ; son réimport complet et ses contraintes en action restent à tester. PDO, création de compte, authentification et sauvegarde des profils restent à construire avant l'édition sur place et les demandes AJAX.
 
 - [README](../README.md) : présentation du dépôt, état synthétique et lancement local.
 - [Plan de développement](plan_dev.md) : méthode de travail, étapes, avancement et décisions à revoir.
@@ -25,6 +25,15 @@ Au 13/11, la maquette PHP présente les parcours avec des données fictives. La 
 ---
 
 ## 2. Scénarios d'utilisation
+
+### Contexte d’usage et personas provisoires
+
+Binô accompagne l’arrivée dans une ville universitaire et la recherche d’aide au quotidien, depuis un navigateur sur téléphone ou ordinateur. Les deux personnages ci-dessous représentent les rôles principaux à partir des scénarios du projet. Ils restent des hypothèses de conception à confronter aux utilisateurs.
+
+| Persona | Situation | Objectif et besoins |
+| --- | --- | --- |
+| Lucia, 19 ans | Étudiante colombienne en L1 à Poitiers, nouvellement arrivée | Trouver un parrain dans sa ville, rencontrer des étudiants et obtenir de l’aide pour les démarches et les études. Consulter les profils et choisir à qui envoyer une demande. |
+| Vincent, 23 ans | Étudiant étranger en M1, déjà installé dans la ville | Proposer son aide selon ses centres d’intérêt et ses domaines de compétence. Examiner les demandes reçues et choisir celles qu’il accepte. |
 
 ### Scénario 1 — Lucia cherche un parrain
 
@@ -86,36 +95,39 @@ La mise en relation est établie
 
 ### 3.1 Créer son profil
 
-L'étudiant étranger crée un profil afin de présenter sa situation, ses centres d'intérêt et ses besoins.
+**Décisions de Steve du 24/11/2026 — à implémenter.** Un identifiant de connexion correspond à un compte, un profil et un rôle courant. L'inscription crée une ligne dans `users` ; la configuration complète cette même ligne. Aucun compte ne contrôle plusieurs profils. Les catalogues de langues, intérêts et accompagnement et leurs liaisons multiples sont rattachés à `users.id`, comme les jetons de vérification. Les types et noms techniques seront précisés dans le dictionnaire de données.
 
-**Compte et rôle.** Les deux rôles utilisent le même modèle de compte, avec un rôle à la fois. Le nom de connexion est unique et enregistré en minuscules. L’adresse e-mail d’inscription est unique, privée et doit être vérifiée. Le rôle de parrain et les changements de rôle sont soumis à validation. La procédure et les actions accessibles pendant l’attente restent à définir. Le scénario de Vincent présente le parcours cible sans fixer l’ordre entre la saisie du profil et la validation du rôle.
+**Inscription et accès.** L'inscription demande uniquement rôle, nom d'utilisateur, e-mail et mot de passe, avec confirmations côté formulaire. PHP convertit les lettres ASCII du nom d'utilisateur en minuscules avant contrôle d'unicité et sauvegarde. L'e-mail d'inscription est unique et privé. Avant sa vérification, seuls vérification/renvoi et déconnexion sont accessibles dans l'espace de compte ; la configuration du profil attend. Les confirmations ne sont pas stockées et seul un hash du mot de passe est conservé.
 
-**Informations possibles :**
+| Champ ou sélection | Règle cible |
+| --- | --- |
+| Nom d'utilisateur | Unique, obligatoire à l'inscription ; 24 caractères maximum, lettres ASCII, chiffres, `_` et `-`, sans espace. |
+| Nom affiché | Distinct du nom de connexion ; obligatoire pour un profil complet, 1 à 60 caractères après suppression des espaces de début/fin. Espaces et accents autorisés. |
+| Ville universitaire | Une seule ville, celle de l'université ; obligatoire pour un profil complet. Catalogue initial : Poitiers, Bordeaux, Paris. |
+| Parcours d'études | Obligatoire pour un profil complet ; texte libre, 150 caractères maximum. Pas de champs établissement/diplôme séparés dans le premier incrément. |
+| Langues | Au moins une pour un profil complet, dans un catalogue, sans niveau. Liste initiale à proposer avant insertion des données de référence. |
+| Accompagnement | Au moins une catégorie pour un profil complet : besoins pour l'étudiant, aide proposée pour le parrain. Catalogue commun ci-dessous. |
+| Pays d'origine | Facultatif. |
+| Description | Facultative, 500 points de code Unicode maximum. Compteur et limite navigateur actuels en unités UTF-16 : alignement avec PHP à réaliser. |
+| Intérêts | Facultatifs, plusieurs choix dans le catalogue ci-dessous. |
+| E-mail de contact | Distinct de l'e-mail d'inscription ; facultatif à la configuration mais obligatoire avant envoi ou acceptation d'une demande. Partagé pendant le parrainage actif seulement. |
+| Photo | Avatar par défaut au premier incrément ; upload facultatif reporté. |
 
-- Nom affiché, distinct du nom de connexion
-- Pays d'origine
-- Ville de résidence ou d’études (référence à préciser pour la mise en relation)
-- Photo de profil facultative
-- Université et formation
-- Parcours / niveau d'études
-- Langues parlées
-- Description personnelle
-- Centres d'intérêt
-- Types d'aide recherchés
+**Catalogues évolutifs.** Six intérêts : sport, jeux vidéo, sorties, culture, musique et études. Sept catégories communes d'accompagnement : vie sociale et rencontres ; études et fonctionnement de l'université ; démarches administratives ; transports ; sorties et activités culturelles ; bons plans étudiants ; aides disponibles pour les étudiants. Ajouts et renommages possibles sans modification de structure ; préserver les sélections existantes lors d'une évolution et traiter explicitement le retrait d'une valeur utilisée.
 
-**Côté parrain :**
+**Complétude et visibilité.** Les champs de profil non remplis peuvent rester `NULL` et les sélections vides après inscription. Un profil incomplet reste hors matching. Les profils complets et éligibles sont consultables uniquement par des utilisateurs connectés dont l'e-mail est vérifié, dans les parcours de parrainage autorisés ; aucun annuaire public. Le parrain peut masquer son profil. Les coordonnées suivent la section 3.4.
 
-Le parrain présente également son parcours, ses centres d'intérêt, ses disponibilités et les domaines dans lesquels il souhaite accompagner un étudiant.
+**Validation du parrain.** Après vérification de son e-mail, un parrain en attente peut compléter/modifier son profil mais ne figure pas dans les propositions et ne reçoit aucune demande. Steve valide manuellement les parrains au début, avec une procédure documentée à préparer. Critères de preuve encore ouverts. Des outils pourront assister ces contrôles après définition des critères ; aucune approbation algorithmique décidée. Les disponibilités détaillées restent une évolution.
 
-Pour apparaître dans les propositions, le parrain doit avoir un rôle validé, un nom affiché, un parcours et au moins un domaine d’aide renseigné. Il peut masquer son profil. La liste complète des champs obligatoires par rôle et le catalogue des tags restent à préciser avant la création du schéma.
+**Changement de rôle.** Le passage étudiant vers parrain nécessite validation, aucun parrainage actif et aucune demande en attente. PHP bloque le changement tant que ces éléments ne sont pas clos. Le compte, son ID et son profil sont conservés ; les anciens besoins ne deviennent pas automatiquement des offres d'aide. Message prévu : « Pour devenir parrain, tu dois d'abord mettre fin à tes parrainages en cours et retirer tes demandes en attente. Tu pourras ensuite demander le changement de rôle. Ton compte et ton profil seront conservés. » Le détail de la procédure de validation reste ouvert.
 
-**Édition sur place (prévue) :** depuis son propre profil, l’utilisateur peut passer du mode lecture au mode édition, puis enregistrer ou annuler, sans ouvrir une page de paramètres séparée.
+**Édition sur place (prévue).** Modifier, enregistrer ou annuler depuis son propre profil, sur la même page, après l'enregistrement et la relecture d'un premier profil par PHP.
 
 ### 3.2 Trouver un parrain adapté
 
 L'étudiant consulte une sélection de parrains correspondant à son profil.
 
-Les propositions sont limitées aux parrains de la même ville. Le classement tient compte de la correspondance entre besoins et aide proposée, des intérêts communs et des langues parlées. L’ordre exact des critères et le caractère obligatoire d’une langue commune restent à préciser. Si les résultats sont peu nombreux, d’autres parrains disponibles de la même ville peuvent être proposés, sous réserve des critères obligatoires retenus.
+Les propositions sont limitées aux parrains éligibles de la même ville universitaire, avec au moins une langue commune. Ces deux critères restent obligatoires même avec peu de résultats. Le classement tient compte des besoins et de l'aide proposée, des intérêts et des langues ; pondération à préciser dans l'incrément de matching.
 
 ### 3.3 Demande de mise en relation
 
@@ -141,11 +153,11 @@ Il peut :
 - refuser une demande ;
 - consulter les informations pertinentes du profil avant de prendre sa décision.
 
-Après acceptation, chaque participant peut consulter l’adresse de contact que l’autre a choisie de partager. Cet accès est réservé aux deux participants pendant le parrainage actif. Chacun peut y mettre fin et indiquer un motif facultatif.
+Après acceptation, chaque participant peut consulter l'e-mail de contact distinct renseigné par l'autre ; l'e-mail d'inscription reste privé. Cet accès est réservé aux deux participants pendant le parrainage actif. Chacun peut y mettre fin avec un motif facultatif.
 
-**Retour prévu côté parrain :** après confirmation d’une acceptation ou d’un refus par le serveur, la carte concernée affiche le nouvel état sans rechargement. Côté étudiant, une notification d’acceptation avec un lien vers le profil du parrain est envisagée dans le lot 2. Un accès « Notifications » dans le pied de page de l’espace connecté est une piste ; son emplacement et le moment d’affichage restent à définir.
+**Retour prévu côté parrain :** après confirmation d’une acceptation ou d’un refus par le serveur, la carte concernée affiche le nouvel état sans rechargement. Côté étudiant, une notification d’acceptation avec un lien vers le profil du parrain est envisagée dans le lot 2. Depuis le 23/11, le footer de démonstration contient une cloche « Notifications — à venir », désactivée et sans compteur. Cette entrée prépare un futur panneau contenant les notifications autorisées fournies par PHP et des liens vers les profils ; ni le panneau ni le système de notifications ne sont implémentés. Les règles d’affichage connecté et le rafraîchissement restent à définir.
 
-**Gestion du compte.** La désactivation masque le profil et coupe l’accès aux coordonnées. La suppression définitive retire les informations du compte de la base. Le sort des enregistrements partagés, notamment les demandes et les signalements, reste à préciser. Les comptes étudiants et parrains peuvent faire l’objet d’un signalement. Le parcours de signalement et sa priorité de livraison restent à définir.
+**Gestion du compte.** La désactivation masque le profil et coupe l’accès aux coordonnées. La suppression définitive retire les informations du compte de la base. Les liens de langues/tags et les jetons de vérification sont supprimés avec le compte. Le sort des futurs enregistrements partagés, notamment demandes et signalements, sera précisé dans leurs incréments. Les comptes étudiants et parrains peuvent faire l’objet d’un signalement. Le parcours de signalement et sa priorité de livraison restent à définir.
 
 ### 3.5 Faciliter l'intégration au-delà du parrainage
 
@@ -180,9 +192,9 @@ Les profils et les centres d'intérêt permettent de favoriser les mises en rela
 ### Lot 1 — MVP
 
 - Création de compte, vérification de l’adresse e-mail et connexion
-- Choix du rôle étudiant ou parrain et validation du rôle parrain selon une procédure à définir
+- Choix du rôle étudiant ou parrain et validation manuelle initiale par Steve, selon des critères à définir
 - Création et modification du profil
-- Ajout d'une photo facultative
+- Avatar par défaut au premier incrément ; upload facultatif ultérieur
 - Ajout d'une description
 - Informations personnelles pertinentes : formation, établissement, parcours, langues, etc.
 - Sélection de tags pour les centres d’intérêt et les besoins ou domaines d’aide selon le rôle
@@ -230,3 +242,44 @@ Elles présentent notamment :
 - la création du profil étudiant ou parrain ;
 - le flux de propositions de parrains ;
 - le flux des demandes de parrainage.
+
+## 6. Version consultable et codes sources
+
+- **Version sur Azraël :** adresse à renseigner après déploiement et vérification. La publication de la première version reste à effectuer.
+- **Sources actuelles :** [dépôt GitHub](https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux). La version PHP de `main` est intégrée à `dev` depuis la fusion du 19/11/2026 (PR #6).
+- **Checkpoint statique :** [version HTML du 29/10/2026](https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux/tree/c453c1c). Dans cette version, `fetch()` chargeait les fragments HTML d’en-tête et de pied de page. Dans les huit pages actuelles, PHP réalise ces inclusions côté serveur et présélectionne le rôle demandé à l’inscription. Le serveur transmet ensuite le HTML au navigateur, qui exécute les interactions JavaScript.
+
+## 7. Programmation côté client
+
+### Choix et bibliothèque utilisée
+
+Les interactions utilisent JavaScript natif en syntaxe ES2017. `main.js` est chargé uniquement sur la connexion, l’inscription, la configuration du profil et la FAQ. Les animations et états visuels sont définis en CSS.
+
+L’inscription utilise **zxcvbn-ts** pour estimer localement la force du mot de passe et afficher un score de 0 à 4 avec un conseil en français. Les fichiers distribués sont le cœur `@zxcvbn-ts/core` **4.2.0**, les données communes `@zxcvbn-ts/language-common` **4.1.3** et les traductions de `@zxcvbn-ts/language-fr` **4.1.2**. Le dictionnaire français complet est omis pour limiter le poids. La confirmation des deux saisies reste indépendante de cette estimation. L’intégration est décrite dans la [notice locale de la bibliothèque](../frontend/public/assets/js/vendor/zxcvbn-ts/README.md).
+
+Les scripts de la bibliothèque sont servis localement. Le module applicatif `password-strength.mjs` importe les traductions et calcule l’estimation dans le navigateur. Aucun mot de passe n’est envoyé à un service d’estimation. La validation et le stockage du futur compte restent à construire côté serveur.
+
+### Événements écoutés et comportements implémentés
+
+| Événement | Contrôles concernés | Comportement |
+| --- | --- | --- |
+| `click` | Trois boutons de révélation des mots de passe | Basculer le champ entre `password` et `text` et actualiser le libellé fourni par le gabarit. |
+| `input` | Identifiant de connexion ou d’inscription | Afficher le retour associé aux contraintes natives de format et de longueur. |
+| `input` | E-mail, mot de passe et champs de confirmation | Comparer les deux valeurs et afficher leur correspondance. |
+| `input` | Mot de passe d’inscription | Actualiser le score et le conseil zxcvbn-ts. |
+| `input` | Description du profil et message de contact | Actualiser le compteur lié à la limite native de 500 unités UTF-16. |
+| `change` | Groupes de cases intérêts et besoins | Actualiser le nombre de choix et l’état des boutons du groupe. |
+| `click` | Tout sélectionner / Tout désélectionner | Modifier les cases du groupe et actualiser le compteur en conservant le focus sans demander de défilement. |
+
+Les formulaires restent désactivés à la soumission. Les données affichées sont fictives. Les essais ciblés de ces interactions sont consignés dans le [journal](dev_log.md), notamment à la clôture de la passe du 12/11. La revue HTML/CSS a laissé des vérifications de lecteur d’écran et de rendu ouvertes.
+
+### Actions JavaScript à reprendre après la création réelle des profils
+
+| Fonctionnalité prévue | Prérequis et résultat attendu |
+| --- | --- |
+| Édition sur place du profil | Réutiliser les champs de création et les valeurs enregistrées. PHP contrôle le propriétaire et valide la sauvegarde. Annuler restaure les dernières valeurs enregistrées et un échec conserve le brouillon. |
+| Envoi AJAX d’une demande | Définir la route PHP et les formats de requête/réponse. Après confirmation de l’enregistrement, afficher « Ta demande est en attente » dans la carte concernée en conservant les informations du parrain. |
+| Acceptation ou refus en AJAX | PHP autorise et enregistre la décision. JavaScript actualise uniquement la carte concernée sans rechargement. |
+| Notification d’acceptation, lot 2 | Entrée à cloche désactivée déjà présente dans le footer de démonstration. Prévoir le panneau, les données autorisées fournies par PHP et un lien vers le profil du parrain ; affichage connecté et rafraîchissement à définir. |
+
+Les requêtes AJAX métier ne sont pas encore implémentées dans la version PHP actuelle. Elles utiliseront `fetch()` avec `async` et `await`, avec une commande désactivée pendant l’envoi, un retour accessible en cas d’erreur et conservation du dernier état confirmé. Le contrôle des rôles, des limites et des transitions reste côté PHP.
