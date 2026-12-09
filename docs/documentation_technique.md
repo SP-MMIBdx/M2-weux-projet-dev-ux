@@ -123,6 +123,25 @@ La mise en relation est établie
 
 **Édition sur place (prévue).** Modifier, enregistrer ou annuler depuis son propre profil, sur la même page, après l'enregistrement et la relecture d'un premier profil par PHP.
 
+#### Schéma relationnel initial
+
+Une ligne de `users` regroupe le compte et les champs du profil. La ville universitaire peut être renseignée après l’inscription. Chaque table de liaison enregistre une ligne par utilisateur et par choix. Une clé primaire composée empêche de sélectionner deux fois la même valeur.
+
+```mermaid
+erDiagram
+    direction TB
+    university_cities o|..o{ users : "ville universitaire"
+    users ||--o{ user_languages : "sélectionne"
+    languages ||--o{ user_languages : "langue choisie"
+    users ||--o{ user_interests : "sélectionne"
+    interests ||--o{ user_interests : "intérêt choisi"
+    users ||--o{ user_support_categories : "sélectionne"
+    support_categories ||--o{ user_support_categories : "catégorie choisie"
+    users ||--o| email_verification_tokens : "jeton de vérification"
+```
+
+Un compte peut avoir au plus un jeton de vérification. La suppression d’un compte entraîne celle de ses sélections et de son jeton. Une valeur de catalogue encore utilisée est protégée par sa clé étrangère. [Schéma SQL](../backend/sql/schema.sql)
+
 ### 3.2 Trouver un parrain adapté
 
 L'étudiant consulte une sélection de parrains correspondant à son profil.
