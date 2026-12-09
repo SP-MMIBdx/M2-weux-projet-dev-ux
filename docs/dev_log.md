@@ -23,3 +23,9 @@ Le [plan](plan_dev.md) centralise le travail restant, la [documentation techniqu
 - À la demande de Steve, l'IA réduit README et plan, ajoute un guide local issu des consignes existantes et remplace le journal courant par cette synthèse. L'historique détaillé est archivé intégralement, avec ses auteurs, incidents, décisions et limites. Les huit diagrammes Mermaid et l'arborescence du plan sont conservés sans changement.
 - Le suivi actif regroupe retours Delmas, AJAX/édition/notifications, remarques HTML/CSS, revue de bibliothèque et contrôles SQL encore ouverts. Les consignes d'apprentissage restent applicables ; AGENTS.md oriente vers les sources courantes. La spécification fonctionnelle reste en place, avec statut SQL actualisé ; checklist sécurité corrigée sur l'existence de la base.
 - Vérifications de cette passe : comparaison des schémas/archives, liens et ancres locaux, blocs Markdown et espaces Git. Aucun essai applicatif, connexion MySQL ou test navigateur réalisé ; aucun code applicatif, SQL, staging ou commit modifié par cette consolidation.
+
+## 09/12/2026 — Première connexion PHP à MySQL
+
+- Steve crée `bino_app` pour les connexions locales et vérifie avec `SHOW GRANTS` que l’accès aux données est limité à `SELECT` sur `bino.university_cities`. Modèle public sans mot de passe versionné dans `ab5d047`. La configuration renseignée reste ignorée par Git.
+- Steve ajoute `connectDatabase()` dans `backend/db.php` (`97104b7`). Vérifications effectuées depuis PHP en ligne de commande. Le lint passe, la lecture renvoie Bordeaux, Paris et Poitiers, et MySQL refuse la lecture de `users` avec le code `1142`.
+- Les commandes de préparation et de vérification figurent dans le [guide local](local_setup.md#base-mysql-et-premier-test-pdo). L’IA a rejoué le bloc PowerShell du guide et obtenu les trois villes et le refus `1142`. Le contrôle de refus correspond aux privilèges initiaux. L’inscription et ses droits SQL restent à mettre en œuvre.

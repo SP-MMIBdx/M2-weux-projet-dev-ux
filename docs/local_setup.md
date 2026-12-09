@@ -1,6 +1,6 @@
 # Installation locale et fichiers privés
 
-Guide détaillé lié depuis le [README](../README.md). Les commandes décrivent la prévisualisation actuelle ; l'accès PDO reste à construire. Les deux branches contiennent PHP depuis la fusion du 19/11, sans garantie d'égalité de leurs derniers commits.
+Guide détaillé lié depuis le [README](../README.md). Il couvre la prévisualisation des écrans et le premier test de connexion PDO. Les deux branches contiennent PHP depuis la fusion du 19/11, sans garantie d'égalité de leurs derniers commits.
 
 ## Lancement local
 
@@ -68,6 +68,48 @@ Ouvrir `http://127.0.0.1:8001/index.html`. Cette copie détachée permet de cons
 Le serveur PHP exécute désormais les huit pages. Live Server et les URL `file://` ne permettent pas cette exécution. Le changement de prévisualisation du 28/10, puis la suppression du chargement JavaScript des fragments le 29/10, sont détaillés dans le [journal](dev_log.md). Aucun changement d’environnement ni build requis.
 
 Le serveur fournit les fichiers ; le navigateur exécute JavaScript. Aucun build ni installation de dépendances applicatives n’est nécessaire. Dans l’émulation mobile des outils de développement, utiliser « Fit to window » pour voir l’intégralité du viewport simulé.
+
+## Base MySQL et premier test PDO
+
+1. Pour créer la base sur une nouvelle installation, importer `backend/sql/schema.sql` dans phpMyAdmin avec un compte d’administration MySQL. Le script crée `bino`, sélectionne la base, crée les tables et insère les catalogues.
+2. Toujours avec le compte d’administration, créer le compte applicatif local et lui donner accès au catalogue des villes. Garder le mot de passe généré dans un emplacement privé.
+
+   ```sql
+   -- Crée le compte local et autorise la lecture du catalogue des villes.
+   CREATE USER 'bino_app'@'127.0.0.1' IDENTIFIED BY RANDOM PASSWORD;
+   GRANT SELECT ON bino.university_cities TO 'bino_app'@'127.0.0.1';
+   ```
+
+3. Copier `backend/config/database.local.php.example` vers `backend/config/database.local.php`, puis renseigner le mot de passe de `bino_app` dans la copie locale. Vérifier que le pilote `pdo_mysql` est chargé avec `php --ri pdo_mysql`.
+4. Depuis la racine du dépôt, lancer `php -l backend/db.php`, puis coller le bloc suivant dans PowerShell.
+
+   ```powershell
+   @'
+   <?php
+   // Ouvre la connexion et lit le catalogue autorisé.
+   require 'backend/db.php';
+   $pdo = connectDatabase();
+   $cities = $pdo->query('SELECT label FROM university_cities ORDER BY label');
+
+   foreach ($cities as $city) {
+       echo $city['label'], PHP_EOL;
+   }
+
+   // Contrôle le refus attendu avec le droit de lecture initial.
+   try {
+       $pdo->query('SELECT id FROM users LIMIT 1');
+       echo 'Accès à users autorisé.', PHP_EOL;
+   } catch (PDOException $exception) {
+       if (($exception->errorInfo[1] ?? null) !== 1142) {
+           throw $exception;
+       }
+
+       echo 'Accès à users refusé (MySQL 1142).', PHP_EOL;
+   }
+   '@ | php
+   ```
+
+Le catalogue initial doit afficher Bordeaux, Paris et Poitiers. Le refus `1142` est attendu tant que `bino_app` a seulement le droit de lire le catalogue des villes. Après l’ajout des droits d’inscription, adapter le contrôle de refus aux privilèges attendus pour cette étape.
 
 ## Fichiers privés et exclusions Git
 
