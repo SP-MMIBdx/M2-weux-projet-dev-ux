@@ -4,7 +4,7 @@
 
 - **Titre de travail :** Binô (provisoire)
 - **Membres du groupe :** Alexandre, Ange, Steve
-- **Date de mise à jour du document :** 08/12/2026
+- **Date de mise à jour du document :** 09/12/2026
 - **Adresse :** https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux
 
 ### Pitch
@@ -15,12 +15,13 @@ Une application de parrainage destinée aux étudiants étrangers arrivant en Fr
 
 Ce document décrit le périmètre fonctionnel visé, les scénarios d’utilisation et les lots prévus ; il ne constitue pas un inventaire des fonctionnalités déjà implémentées.
 
-Au 08/12, les huit pages PHP présentent les parcours avec des données fictives et des interactions JavaScript de formulaire. Le schéma initial de neuf tables est créé et contrôlé en structure localement ; son réimport complet et ses contraintes en action restent à tester. PDO, création de compte, authentification et sauvegarde des profils restent à construire avant l'édition sur place et les demandes AJAX.
+Au 09/12, les huit pages PHP présentent les parcours avec des données fictives et des interactions JavaScript de formulaire. Le schéma initial de neuf tables est créé et contrôlé en structure localement ; son réimport complet et les essais de ses contraintes restent ouverts. La première lecture PDO des villes réussit avec le compte applicatif limité et l'accès à users est refusé comme attendu. Inscription, authentification et sauvegarde des profils restent à construire avant l'édition sur place et les demandes AJAX.
 
 - [README](../README.md) : présentation du dépôt, état synthétique et lancement local.
 - [Plan de développement](plan_dev.md) : méthode de travail, étapes, avancement et décisions à revoir.
 - [Journal de développement](dev_log.md) : changements chronologiques, vérifications et rôle de l’IA.
-- [Wireframes V1](wireframes/WIREFRAME_V1.pdf) : référence visuelle des écrans à construire.
+- [Wireframes V1](wireframes/WIREFRAME_V1.pdf) : référence fonctionnelle initiale.
+- [Maquettes V2 — Lilas & citron, composants et écrans](wireframes/MAQUETTES_V2_LILAS_CITRON.pdf) : référence colorée actuelle pour Accueil et Flux étudiant, avec composants.
 
 ---
 
@@ -251,16 +252,14 @@ Les profils et les centres d'intérêt permettent de favoriser les mises en rela
 
 ---
 
-## 5. Maquette fonctionnelle
+## 5. Maquettes fonctionnelles et référence visuelle
 
-Les maquettes fonctionnelles de l'application sont fournies dans les [wireframes V1](wireframes/WIREFRAME_V1.pdf).
+| Document | Statut et couverture |
+| --- | --- |
+| [Wireframes V1](wireframes/WIREFRAME_V1.pdf) | Wireframe fonctionnel initial : connexion/inscription, configuration du profil et flux de parrainage. Conservé comme trace de conception. |
+| [Maquettes V2 — Lilas & citron, composants et écrans](wireframes/MAQUETTES_V2_LILAS_CITRON.pdf) | Référence colorée actuelle exportée le 09/12/2026 : cinq pages, composants puis Accueil ordinateur/mobile et Flux étudiant ordinateur/mobile. Deux écrans en quatre vues ; ne couvre pas les huit pages PHP. |
 
-Elles présentent notamment :
-
-- la connexion et la création de compte ;
-- la création du profil étudiant ou parrain ;
-- le flux de propositions de parrains ;
-- le flux des demandes de parrainage.
+Les composants Figma utilisent le mode Lilas & citron avec l'accent `#D4FF00`. Le PDF assemble des images haute résolution ; Arial remplace Arimo dans cet export. Le fichier Figma garde ses calques éditables et sa police Arimo. Le contrôle visuel des cinq pages est rapporté dans le journal ; il ne remplace pas les essais du site ni une validation globale des contrastes.
 
 ## 6. Version consultable et codes sources
 

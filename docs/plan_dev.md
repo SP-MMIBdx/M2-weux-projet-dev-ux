@@ -2,9 +2,9 @@
 
 ## Priorités actuelles
 
-1. Créer avec Steve le compte MySQL local `bino_app`, lui accorder uniquement la lecture du catalogue `university_cities` pour le premier essai, puis tester une requête PDO avec configuration privée. Compte, privilèges et connexion non confirmés exécutés au 08/12.
+1. Commencer l’inscription dans `frontend/public/createprofile.php` avec Steve : détection POST puis validation serveur par petits blocs, rôle du formulaire converti vers student/mentor, username normalisé en minuscules selon la spécification, e-mail et confirmations contrôlés. Tester les rejets avant toute écriture ; conserver les droits SQL actuels pendant cette première étape. Compte `bino_app` et connexion PDO vérifiés le 09/12 : lecture des trois villes et refus `1142` sur users, résultats dans le journal.
 2. Compléter la validation du schéma : réimport sur une base de test neuve et essais de rejet/unicité, clés étrangères et suppressions. Ne pas supprimer la base de travail pour ces essais. Les neuf tables existent localement ; les contrôles de structure ne prouvent pas leur comportement.
-3. Construire inscription, vérification de l'e-mail, authentification et sessions, puis sauvegarder et relire le profil du compte connecté. Accorder les droits SQL supplémentaires au rythme des fonctionnalités et de leurs tests.
+3. Après validation serveur testée, convenir des requêtes préparées et des seuls privilèges nécessaires pour créer une ligne users non vérifiée avec hash du mot de passe ; traiter les doublons imposés par les contraintes uniques. Ajouter ensuite la vérification d’e-mail avec empreinte/expiration du jeton et consommation à l’usage, avant configuration du profil. Authentification, sessions et persistance du profil suivent. Envoi d’e-mails et Azraël restent différés ; aucune inscription complète déclarée avant vérification effective.
 
 Les décisions de compte/profil sont validées dans la [spécification](documentation_technique.md#31-créer-son-profil). Les types et contraintes réalisés sont dans [schema.sql](../backend/sql/schema.sql). L'environnement local confirmé est MySQL 9.1.0, phpMyAdmin 5.2.1 et PHP 8.3.14. Les résultats et limites restent dans le [journal](dev_log.md).
 
@@ -26,6 +26,8 @@ Les décisions de compte/profil sont validées dans la [spécification](document
 
 Les anciennes remarques sont des pistes à réévaluer, pas des défauts automatiquement présents. Les demandes fonctionnelles sont détaillées dans la documentation technique ; le tableau sert de suivi sans recopier la spécification.
 
+Références de conception : [Wireframes V1](wireframes/WIREFRAME_V1.pdf) pour le parcours initial ; [Maquettes V2 — Lilas & citron, composants et écrans](wireframes/MAQUETTES_V2_LILAS_CITRON.pdf) pour la référence colorée actuelle d'Accueil et Flux étudiant (ordinateur/mobile) et leurs composants. Les autres écrans ne sont pas couverts par cet export.
+
 ## Architecture et responsabilités
 
 PHP assure rendu, validation, sessions, autorisations et PDO/SQL. JavaScript assure les interactions et AJAX ; CSS porte styles, états et animations. Stack volontairement simple, sans framework, ORM ou build. Les données affichées restent fictives jusqu'au raccordement serveur.
@@ -43,7 +45,7 @@ flowchart TD
 ```
 ## 5. Structure actuelle du dépôt
 
-Les chemins importants restent `frontend/public/` (racine HTTP), `backend/includes/` (fragments privés), `backend/sql/schema.sql` (structure), `backend/db.php` (PDO à construire) et `backend/config/` (modèle public, secrets locaux ignorés). Commandes et exclusions : [guide local](local_setup.md).
+Les chemins importants restent `frontend/public/` (racine HTTP), `backend/includes/` (fragments privés), `backend/sql/schema.sql` (structure), `backend/db.php` (`connectDatabase()`, première lecture PDO vérifiée) et `backend/config/` (modèle public, secrets locaux ignorés). Commandes et exclusions : [guide local](local_setup.md).
 
 Arborescence applicative conservée ; les nouveaux documents de cette passe sont `docs/local_setup.md` et `docs/dev_log_archive.md`.
 ```text

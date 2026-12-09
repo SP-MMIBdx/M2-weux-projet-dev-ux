@@ -4,6 +4,8 @@ Journal synthétique depuis la consolidation du 08/12/2026. Pour le détail des 
 
 Le [plan](plan_dev.md) centralise le travail restant, la [documentation technique](documentation_technique.md) les règles produit et `backend/sql/schema.sql` les contraintes écrites. Pour une nouvelle entrée : date, résultat, auteur, vérification réellement effectuée et limites. Distinguer proposition, code écrit et exécution confirmée ; ne pas recopier une checklist entière.
 
+Pendant la journée, ajouter seulement des points courts. En fin de journée, Steve et la planification consolident les entrées en une ligne datée dans la table ci-dessous, en gardant décisions, auteurs, résultats et limites utiles. L'archive est historique ; ne pas y déplacer les nouvelles répétitions. Les fiches d'apprentissage détaillées restent hors dépôt.
+
 ## Jalons et limites conservés
 
 | Période | Résultat et éléments de vérification |
@@ -17,15 +19,5 @@ Le [plan](plan_dev.md) centralise le travail restant, la [documentation techniqu
 | 07/12 — premier SQL | Steve crée `bino` (`utf8mb4`, `utf8mb4_unicode_ci`), quatre catalogues : villes 3, langues 8, intérêts 6, accompagnement 7. `users` créé ; deux index uniques, contrôle de rôle et FK ville vérifiés en structure/métadonnées. SQL versionné jusqu'à `be283b1`. Tests de rejet et réimport non effectués. |
 | 08/12 — schéma initial | Steve crée et contrôle les trois liaisons et `email_verification_tokens` ; neuf tables versionnées jusqu'à `1776bd7`. PK composées, cibles FK, CASCADE utilisateur/RESTRICT catalogues vérifiés en structure ; tokens : PK user_id, hash BINARY(32) unique et suppression en cascade. Réimport et essais effectifs des contraintes restent ouverts. IA propose/relit, Steve exécute et vérifie. |
 | 08/12 — palette actuelle | Variables Figma Lilas & Citron appliquées, secondaire ajusté par Steve à #D4FF00. Composants et interactions conservés. Diff relu ; aucune nouvelle recette navigateur ni validation globale des contrastes rapportée pour cette palette. |
-
-## 08/12/2026 — Consolidation documentaire
-
-- À la demande de Steve, l'IA réduit README et plan, ajoute un guide local issu des consignes existantes et remplace le journal courant par cette synthèse. L'historique détaillé est archivé intégralement, avec ses auteurs, incidents, décisions et limites. Les huit diagrammes Mermaid et l'arborescence du plan sont conservés sans changement.
-- Le suivi actif regroupe retours Delmas, AJAX/édition/notifications, remarques HTML/CSS, revue de bibliothèque et contrôles SQL encore ouverts. Les consignes d'apprentissage restent applicables ; AGENTS.md oriente vers les sources courantes. La spécification fonctionnelle reste en place, avec statut SQL actualisé ; checklist sécurité corrigée sur l'existence de la base.
-- Vérifications de cette passe : comparaison des schémas/archives, liens et ancres locaux, blocs Markdown et espaces Git. Aucun essai applicatif, connexion MySQL ou test navigateur réalisé ; aucun code applicatif, SQL, staging ou commit modifié par cette consolidation.
-
-## 09/12/2026 — Première connexion PHP à MySQL
-
-- Steve crée `bino_app` pour les connexions locales et vérifie avec `SHOW GRANTS` que l’accès aux données est limité à `SELECT` sur `bino.university_cities`. Modèle public sans mot de passe versionné dans `ab5d047`. La configuration renseignée reste ignorée par Git.
-- Steve ajoute `connectDatabase()` dans `backend/db.php` (`97104b7`). Vérifications effectuées depuis PHP en ligne de commande. Le lint passe, la lecture renvoie Bordeaux, Paris et Poitiers, et MySQL refuse la lecture de `users` avec le code `1142`.
-- Les commandes de préparation et de vérification figurent dans le [guide local](local_setup.md#base-mysql-et-premier-test-pdo). L’IA a rejoué le bloc PowerShell du guide et obtenu les trois villes et le refus `1142`. Le contrôle de refus correspond aux privilèges initiaux. L’inscription et ses droits SQL restent à mettre en œuvre.
+| 08/12 — consolidation documentaire | IA : README/plan réduits, guide local ajouté et historique archivé intégralement. Retours enseignant et tâches ouvertes regroupés ; huit Mermaid et arborescence inchangés. Comparaison archive/schémas, liens/ancres, blocs Markdown et espaces Git vérifiés. Aucun nouvel essai applicatif. |
+| 09/12 — PDO, préparation PHP et maquettes V2 | Steve crée `bino_app` et contrôle `SELECT` limité aux villes ; configuration privée ignorée, modèle public `ab5d047`. `connectDatabase()` ajouté (`97104b7`) : lint réussi, Bordeaux/Paris/Poitiers lus et accès à `users` refusé (`1142`), essais CLI reproduits par l'IA et documentés dans le [guide local](local_setup.md#base-mysql-et-premier-test-pdo). Validation POST de l'inscription cadrée, premier bloc seulement proposé, non saisi/testé ; aucun nouveau droit accordé. IA : composants Figma Lilas & citron (#D4FF00) et [PDF V2](wireframes/MAQUETTES_V2_LILAS_CITRON.pdf), cinq pages composants/Accueil/Flux étudiant ordinateur-mobile ; Arial substitué à Arimo dans l'export, cinq pages inspectées selon le handoff. Références documentaires actualisées, V1 conservé et consolidation quotidienne prescrite aux agents. Liens, blocs et huit Mermaid contrôlés. Réimport SQL, essais des contraintes, recette du site et contrastes restent ouverts ; aucune inscription fonctionnelle ni nouvelle validation globale. |

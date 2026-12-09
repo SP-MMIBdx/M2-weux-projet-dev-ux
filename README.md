@@ -4,11 +4,11 @@ Application de parrainage pour faciliter l'intégration des étudiants étranger
 
 ## État du projet
 
-Au 08/12/2026 : huit écrans PHP avec données fictives, interactions de formulaire et footer partagé. La base locale `bino` contient les neuf tables du premier schéma ; structures et catalogues vérifiés par Steve dans phpMyAdmin. Réimport complet et tests de comportement des contraintes encore ouverts. PDO, comptes, authentification et sauvegarde des profils restent à implémenter. La cloche Notifications est une entrée de démonstration désactivée.
+Au 09/12/2026 : huit écrans PHP avec données fictives, interactions de formulaire et footer partagé. La base locale `bino` contient les neuf tables du premier schéma ; structures et catalogues vérifiés par Steve dans phpMyAdmin. Première lecture PDO réussie avec `bino_app`, limité à la lecture des villes ; accès à users refusé comme attendu. Réimport complet et essais des contraintes encore ouverts. Inscription, authentification et sauvegarde des profils restent à implémenter ; notifications et soumissions sont désactivées.
 
-**Prochaine étape :** compte MySQL applicatif limité et première lecture PDO. Voir les [priorités](docs/plan_dev.md#priorités-actuelles) et les [vérifications](docs/dev_log.md).
+**Prochaine étape :** validation serveur de l’inscription, sans écriture au premier incrément ; compte non vérifié et vérification d’e-mail ensuite. Voir les [priorités](docs/plan_dev.md#priorités-actuelles) et les [vérifications](docs/dev_log.md).
 
-**Stack :** PHP 8, HTML/CSS, JavaScript ES2017 et zxcvbn-ts local à l'inscription ; MySQL et accès PDO prévu. Aucun framework, ORM ou build frontend.
+**Stack :** PHP 8, HTML/CSS, JavaScript ES2017 et zxcvbn-ts local à l'inscription ; MySQL et première connexion PDO vérifiée. Aucun framework, ORM ou build frontend.
 
 ## Lancement local
 
@@ -25,7 +25,7 @@ Ouvrir [l'accueil](http://127.0.0.1:8000/). Ctrl+C arrête le serveur. Le rendu 
 ## Organisation et précautions
 
 - `frontend/public/` : seule racine HTTP, pages et assets publics.
-- `backend/` : inclusions, SQL et future connexion PDO, hors racine publique.
+- `backend/` : inclusions, SQL et connexion PDO, hors racine publique.
 - `backend/sql/schema.sql` : schéma reproductible et catalogues, sans données personnelles. Son exécution sur une base neuve reste à tester.
 - Configuration personnelle `backend/config/*.local.php`, secrets et exports privés exclus de Git. Détails et limites dans le [guide local](docs/local_setup.md#fichiers-privés-et-exclusions-git). Vérifier `git status` avant staging.
 
@@ -37,7 +37,8 @@ Ouvrir [l'accueil](http://127.0.0.1:8000/). Ctrl+C arrête le serveur. Le rendu 
 | [Plan de développement](docs/plan_dev.md) | Prochaines étapes, travail accompagné, conventions et schémas visuels. |
 | [Journal](docs/dev_log.md) | Jalons, vérifications et limites ; lien vers l'historique détaillé. |
 | [Sécurité et confidentialité](docs/security_privacy.md) | Contrôles à appliquer aux fonctionnalités construites. |
-| [Wireframes V1](docs/wireframes/WIREFRAME_V1.pdf) | Référence fonctionnelle des premiers écrans. |
+| [Wireframes V1](docs/wireframes/WIREFRAME_V1.pdf) | Wireframe fonctionnel initial. |
+| [Maquettes V2 — Lilas & citron, composants et écrans](docs/wireframes/MAQUETTES_V2_LILAS_CITRON.pdf) | Référence colorée actuelle : composants, Accueil et Flux étudiant en ordinateur/mobile. |
 | [AGENTS.md](AGENTS.md) | Point d'entrée des agents. |
 
 La publication sur Azraël et son URL vérifiée restent à préparer.
