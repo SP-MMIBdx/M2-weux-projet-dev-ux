@@ -2,22 +2,28 @@
 
 ## Priorités actuelles
 
-1. Reprendre avec Steve la validation PHP de l’inscription, sans écriture au premier incrément. Le formulaire actuel ne traite pas de POST ; ses valeurs de rôle `etudiant`/`parrain` doivent être contrôlées et converties vers `student`/`mentor`. Valider types scalaires, champs requis, formats, longueurs et confirmations côté serveur ; normaliser le nom d’utilisateur selon la spécification, encoder les retours et ne jamais réafficher/journaliser les mots de passe. Prévoir la protection CSRF avant activation des soumissions. Critères : saisie valide reconnue, entrées absentes/tableaux/invalides rejetées, erreurs accessibles, aucune ligne créée.
-2. Après validation du premier bloc, construire l’insertion préparée du compte avec hash de mot de passe et droits applicatifs minimaux, traitement des doublons et état non vérifié. Le schéma révisé (`28e9287`) et son import local sont confirmés par Steve ; ne pas refaire les ajustements déjà réalisés. Étendre et tester les privilèges seulement au moment requis.
-3. Construire ensuite génération/renvoi du jeton, expiration à 24 heures et effacement après succès avec les champs intégrés à users. Confirmer le moyen d’envoi effectif des e-mails, puis authentification/sessions, configuration et affichage du profil persistant. Le stockage SQL des champs ne rend pas ces traitements fonctionnels.
-4. Prochain incrément SQL, avant les actions de parrainage : modéliser la table unique de demandes et de leur issue, puis tester transitions et plafonds convenus. Ce travail ne bloque pas l’inscription. Le retour à capacité atteinte reste une demande en attente dont l’acceptation est bloquée jusqu’à libération d’une place.
+1. Reprendre P0/P1 : préparer les protections du formulaire et valider l’inscription côté PHP sans écriture.
+2. Construire ensuite le compte non vérifié, la vérification d’e-mail, les sessions et le profil persistant (P2–P5).
+3. Concevoir la table de parrainage avant les traitements de demandes (P6), sans bloquer le parcours compte/profil.
+4. Différer publication et choix d’hébergement jusqu’au [checkpoint local](plan_php.md#checkpoint-avant-déploiement).
 
-5. Différer le choix de l’hébergement et la publication jusqu’au checkpoint local fonctionnel et aux vérifications PHP/sécurité définis dans le [plan PHP](plan_php.md#checkpoint-avant-déploiement). L’import de la base seul ne suffit pas. Azraël et l’option Vercel restent ouvertes ; compatibilité et workflow traçable seront évalués à ce moment, sans transfert FTP ni déploiement engagé maintenant.
+Le [plan PHP](plan_php.md) est un document temporaire pour l’échange avec Delmas ; son envoi reste non confirmé. Après intégration des retours, conserver ici les étapes et critères utiles, dans la spécification les décisions produit et dans le journal les résultats ; retirer ensuite le fichier temporaire et ses liens. Le présent plan reste la référence de suivi. Le mémoire reste prioritaire.
 
-Le [plan d’implémentation PHP](plan_php.md) détaille les incréments P0–P6, les responsabilités des fichiers, opérations SQL, droits et critères de passage. Version française proposée le 16/12 pour relecture par Steve avant envoi par lui à Delmas ; envoi non confirmé. Le mémoire reste prioritaire et les incréments se font par petits blocs accompagnés.
+### Prochain incrément et arbitrages
 
-Les décisions de compte/profil sont validées dans la [spécification](documentation_technique.md#31-créer-son-profil). Les types et contraintes réalisés sont dans [schema.sql](../backend/sql/schema.sql). L'environnement local confirmé est MySQL 9.1.0, phpMyAdmin 5.2.1 et PHP 8.3.14. Les résultats et limites restent dans le [journal](dev_log.md).
+Point de départ : `createprofile.php` ne traite pas de POST ; `connectDatabase()` existe et le compte applicatif lit seulement les villes. Préparer les traitements avant le rendu HTML, garder les fonctions privées dans `backend/` et convenir de leurs noms avant création.
+
+Pour P1, contrôler les six champs du formulaire, rejeter les tableaux/valeurs manquantes, convertir `etudiant`/`parrain` vers `student`/`mentor` et normaliser le nom d’utilisateur ASCII en minuscules. Ne pas modifier le mot de passe. Conserver seulement les champs non sensibles encodés en cas d’erreur. Le premier essai ne crée aucune ligne et n’exige aucun droit SQL supplémentaire. Après une future écriture réussie, rediriger pour éviter une nouvelle soumission au rafraîchissement.
+
+Avant les étapes concernées, préciser avec Steve : politique serveur de mot de passe et règles d’e-mail ; session restreinte avant vérification et destinations des réponses ; limites de tentatives/renvois et moyen d’envoi effectif. Les protections et essais transversaux restent dans la section sécurité ci-dessous et dans la checklist.
+
+Références : [règles produit et diagramme](documentation_technique.md), [SQL écrit](../backend/sql/schema.sql), [preuves et limites](dev_log.md). Environnement confirmé : PHP 8.3.14, MySQL 9.1.0, phpMyAdmin 5.2.1.
 
 ## Travail restant et retours à conserver
 
 | Sujet | Prochain résultat attendu / dépendance |
 | --- | --- |
-| Sources de la checklist sécurité — retour Delmas du 16/12 | Prévoir 45–60 min avec Steve lors de la prochaine séance documentaire après le mémoire, avant activation des comptes. Clarifier la provenance de la checklist fournie hors dépôt, l’adaptation au projet et les contributions humaines/IA ; relier chaque rubrique aux passages précis des références OWASP/CNIL et de la documentation PHP pertinente, après lecture et vérification. Distinguer recommandations sourcées, choix propres à Binô et contrôles réellement effectués ; ne pas présenter la liste de liens actuelle comme une vérification de toutes les sources. Créneau exact à fixer, revue non commencée. |
+| Sources de la checklist sécurité — retour Delmas du 16/12 | Prévoir 45–60 min après le mémoire, avant activation des comptes : clarifier provenance, contributions humaines/IA et correspondance des rubriques aux passages vérifiés des sources. Distinguer recommandations, choix Binô et tests effectués. Date à fixer ; revue non commencée. |
 | Profil persistant | Validation PHP, propriétaire issu de la session, CSRF, sauvegarde cohérente des champs et sélections, puis affichage encodé. Prévoir ville, langues et aide proposée côté parrain. Aligner la limite Unicode de description prévue et le compteur UTF-16 actuel. |
 | Édition sur place — Delmas 09/11 | Modifier/enregistrer/annuler dans `profil.php` après le premier profil persistant. Annuler restaure les valeurs enregistrées ; un échec conserve le brouillon. |
 | Demandes AJAX — Delmas 09/11 | Définir les routes PHP et formats ; autoriser et enregistrer les transitions avant de connecter `fetch()` avec `async`/`await`. Envoi : carte « Ta demande est en attente », détails visibles. Acceptation/refus : seule la carte concernée change, sans rechargement. Commande désactivée pendant l'envoi ; erreur accessible, dernier état confirmé conservé et nouvel essai possible. Retrait et fin de relation suivent leurs règles métier. |
@@ -53,7 +59,7 @@ flowchart TD
 
 Les chemins importants restent `frontend/public/` (racine HTTP), `backend/includes/` (fragments privés), `backend/sql/schema.sql` (structure), `backend/db.php` (`connectDatabase()`, première lecture PDO vérifiée) et `backend/config/` (modèle public, secrets locaux ignorés). Commandes et exclusions : [guide local](local_setup.md).
 
-Arborescence applicative conservée ; les nouveaux documents de cette passe sont `docs/local_setup.md` et `docs/dev_log_archive.md`.
+Arborescence applicative ci-dessous ; la liste à jour des documents et de leurs rôles se trouve dans le [README](../README.md#documentation).
 ```text
 /
 ├── backend/
@@ -182,14 +188,7 @@ Les contraintes SQL (clés étrangères, unicité, valeurs autorisées) complèt
 Références : [OWASP — requêtes paramétrées](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html), [OWASP — protection CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [PHP — sécurité des sessions](https://www.php.net/manual/en/features.session.security.management.php).
 ## Séquence restante
 
-| Étape | Critère de passage |
-| --- | --- |
-| Connexion PHP / SQL | Compte applicatif limité, configuration privée, requête préparée et résultat lu ; essais d'opérations refusées. |
-| Comptes | Validation serveur et politique de mot de passe explicite, hash, vérification e-mail, connexion/déconnexion et sessions contrôlées. |
-| Profils | Sauvegarde autorisée de la ligne `users` et des sélections ; relecture après rechargement. Changement de rôle selon la spécification, sans transformer automatiquement des besoins en offres d'aide. |
-| Matching et demandes | Modèle et autorisations définis avant les requêtes ; parcours serveur vérifié, puis branchement AJAX. |
-| Notifications et extensions | Lot 2 après les événements persistants ; photos et administration selon les priorités du produit. |
-| Publication | HTTPS, versions cibles et configuration privée vérifiés ; pages/assets/interactions contrôlés, sauvegarde/restauration adaptée aux données et URL confirmée dans la documentation technique. |
+L’ordre et les critères principaux sont centralisés dans le [plan PHP](plan_php.md#ordre-de-réalisation). Après P6, les notifications et extensions suivent les lots de la documentation technique. Les diagrammes pédagogiques ci-dessous illustrent ces mécanismes sans attester leur implémentation.
 
 ### Connexion PDO prévue
 ```mermaid

@@ -18,7 +18,7 @@ Ce document décrit le périmètre fonctionnel visé, les scénarios d’utilisa
 Au 16/12, les huit pages PHP restent un prototype à données fictives. Le schéma révisé de huit tables est commité sur main (`28e9287`) ; Steve confirme sa reconstruction/import local, les catalogues et trois rejets de contraintes dans une transaction annulée. PDO lit les villes et l’accès à users reste refusé selon les droits actuels. Détails et limites dans le journal. Inscription, vérification d’e-mail, authentification et profils persistants restent à construire.
 
 - [README](../README.md) : présentation du dépôt, état synthétique et lancement local.
-- [Plan PHP](plan_php.md) : étapes serveur proposées, critères de passage et checkpoint avant publication.
+- [Plan PHP](plan_php.md) : synthèse temporaire pour l’échange avec l’enseignant, à retirer après intégration des retours dans les références du projet.
 - [Plan de développement](plan_dev.md) : méthode de travail, étapes, avancement et décisions à revoir.
 - [Journal de développement](dev_log.md) : changements chronologiques, vérifications et rôle de l’IA.
 - [Wireframes V1](wireframes/WIREFRAME_V1.pdf) : référence fonctionnelle initiale.

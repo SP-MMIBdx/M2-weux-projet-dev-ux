@@ -6,7 +6,7 @@ Application de parrainage pour faciliter l'intégration des étudiants étranger
 
 Au 16/12/2026 : huit écrans PHP avec données fictives et interactions de formulaire. Le schéma révisé est commité sur `main` (`28e9287`) ; Steve confirme la reconstruction locale de `bino`, l’import des huit tables et des catalogues, ainsi que des essais ciblés de contraintes avec rollback. PDO lit toujours les villes et refuse l’accès à `users` sous les droits actuels. Inscription, authentification et profils persistants restent à construire ; soumissions et notifications désactivées.
 
-**Prochaine étape :** validation PHP de l’inscription sans écriture, puis création de compte, vérification d’e-mail, authentification et profil persistant par incréments guidés. La table de parrainage sera le prochain incrément SQL avant les demandes métier. Publication différée jusqu’au checkpoint local fonctionnel et aux contrôles PHP/sécurité du [plan PHP](docs/plan_php.md#checkpoint-avant-déploiement). Voir les [priorités](docs/plan_dev.md#priorités-actuelles), la [spécification](docs/documentation_technique.md) et les [vérifications](docs/dev_log.md).
+**Prochaine étape :** préparer et valider l’inscription PHP sans écriture. Voir les [priorités](docs/plan_dev.md#priorités-actuelles), le [plan PHP](docs/plan_php.md) et les [preuves de validation](docs/dev_log.md).
 
 **Stack :** PHP 8, HTML/CSS, JavaScript ES2017 et zxcvbn-ts local à l'inscription ; MySQL et première connexion PDO vérifiée. Aucun framework, ORM ou build frontend.
 
@@ -35,7 +35,7 @@ Ouvrir [l'accueil](http://127.0.0.1:8000/). Ctrl+C arrête le serveur. Le rendu 
 | --- | --- |
 | [Documentation technique](docs/documentation_technique.md) | Produit, décisions fonctionnelles, scénarios, lots et interactions client. |
 | [Plan de développement](docs/plan_dev.md) | Prochaines étapes, travail accompagné, conventions et schémas visuels. |
-| [Plan PHP](docs/plan_php.md) | Incréments serveur, accès SQL, critères de validation et checkpoint avant déploiement. |
+| [Plan PHP](docs/plan_php.md) | Document temporaire pour échange avec l’enseignant ; à retirer après intégration des retours. |
 | [Journal](docs/dev_log.md) | Jalons, vérifications et limites ; lien vers l'historique détaillé. |
 | [Sécurité et confidentialité](docs/security_privacy.md) | Contrôles à appliquer aux fonctionnalités construites. |
 | [Wireframes V1](docs/wireframes/WIREFRAME_V1.pdf) | Wireframe fonctionnel initial. |
