@@ -4,9 +4,9 @@ Application de parrainage pour faciliter l'intégration des étudiants étranger
 
 ## État du projet
 
-Au 10/12/2026 : huit écrans PHP avec données fictives, interactions de formulaire et footer partagé. La base locale `bino` contient les neuf tables du premier schéma ; structures et catalogues vérifiés par Steve dans phpMyAdmin. Première lecture PDO réussie avec `bino_app`, limité à la lecture des villes ; accès à users refusé comme attendu. Réimport complet et essais des contraintes encore ouverts. Inscription, authentification et sauvegarde des profils restent à implémenter ; notifications et soumissions sont désactivées.
+Au 16/12/2026 : huit écrans PHP avec données fictives et interactions de formulaire. Le schéma révisé est commité sur `main` (`28e9287`) ; Steve confirme la reconstruction locale de `bino`, l’import des huit tables et des catalogues, ainsi que des essais ciblés de contraintes avec rollback. PDO lit toujours les villes et refuse l’accès à `users` sous les droits actuels. Inscription, authentification et profils persistants restent à construire ; soumissions et notifications désactivées.
 
-**Prochaine étape :** mise en œuvre guidée des décisions validées le 10/12, puis import, contraintes et droits PDO sur une base de test séparée. Choix de l’hébergement et publication après validation du schéma, avant reprise de l’inscription. Voir les [priorités](docs/plan_dev.md#priorités-actuelles), la [spécification](docs/documentation_technique.md) et les [vérifications](docs/dev_log.md).
+**Prochaine étape :** validation PHP de l’inscription sans écriture, puis création de compte, vérification d’e-mail, authentification et profil persistant par incréments guidés. La table de parrainage sera le prochain incrément SQL avant les demandes métier. Hébergement à choisir en parallèle. Voir les [priorités](docs/plan_dev.md#priorités-actuelles), la [spécification](docs/documentation_technique.md) et les [vérifications](docs/dev_log.md).
 
 **Stack :** PHP 8, HTML/CSS, JavaScript ES2017 et zxcvbn-ts local à l'inscription ; MySQL et première connexion PDO vérifiée. Aucun framework, ORM ou build frontend.
 
@@ -26,7 +26,7 @@ Ouvrir [l'accueil](http://127.0.0.1:8000/). Ctrl+C arrête le serveur. Le rendu 
 
 - `frontend/public/` : seule racine HTTP, pages et assets publics.
 - `backend/` : inclusions, SQL et connexion PDO, hors racine publique.
-- `backend/sql/schema.sql` : schéma reproductible et catalogues, sans données personnelles. Son exécution sur une base neuve reste à tester.
+- `backend/sql/schema.sql` : schéma reproductible et catalogues, sans données personnelles. Import local réussi rapporté par Steve le 16/12 ; portée des essais dans le journal.
 - Configuration personnelle `backend/config/*.local.php`, secrets et exports privés exclus de Git. Détails et limites dans le [guide local](docs/local_setup.md#fichiers-privés-et-exclusions-git). Vérifier `git status` avant staging.
 
 ## Documentation

@@ -8,7 +8,7 @@ Appliquer les points lorsque la fonctionnalité concernée existe. Il s’agit d
 
 Le [plan de développement](plan_dev.md) indique quand construire et vérifier les protections. Cette checklist rassemble les contrôles transversaux ; le [journal](dev_log.md) conserve leurs résultats, auteurs et limites, sans recopier toute la liste à chaque étape.
 
-Les pages PHP utilisent des inclusions et une présélection de rôle, avec données fictives et soumissions désactivées. Le schéma initial existe localement (neuf tables) ; ses contrôles structurels ne remplacent pas les essais des contraintes ni un réimport complet. Une première lecture PDO et le refus attendu d’accès à users ont été vérifiés le 09/12. Validation des soumissions, authentification, sessions, uploads et persistance applicative restent à construire. Voir le journal pour les vérifications datées.
+Les pages PHP restent des prototypes à données fictives et soumissions désactivées. Au 16/12, Steve confirme l’import local des huit tables du schéma révisé, une transaction valide puis annulée et le rejet de trois cas : deux contacts simultanés, hash sans expiration et hash dupliqué. Lecture PDO des villes réussie et accès à users refusé sous les droits actuels. Ces essais ciblés ne vérifient ni toutes les contraintes ni les autorisations applicatives. Validation PHP, vérification d’e-mail, authentification, sessions, uploads et persistance applicative restent à construire ; détails dans le journal.
 
 | Résultat de revue | À consigner pour le point concerné |
 | --- | --- |
