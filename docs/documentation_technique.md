@@ -4,7 +4,7 @@
 
 - **Titre de travail :** Binô (provisoire)
 - **Membres du groupe :** Alexandre, Ange, Steve
-- **Date de mise à jour du document :** 09/12/2026
+- **Date de mise à jour du document :** 10/12/2026
 - **Adresse :** https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux
 
 ### Pitch
@@ -15,7 +15,7 @@ Une application de parrainage destinée aux étudiants étrangers arrivant en Fr
 
 Ce document décrit le périmètre fonctionnel visé, les scénarios d’utilisation et les lots prévus ; il ne constitue pas un inventaire des fonctionnalités déjà implémentées.
 
-Au 09/12, les huit pages PHP présentent les parcours avec des données fictives et des interactions JavaScript de formulaire. Le schéma initial de neuf tables est créé et contrôlé en structure localement ; son réimport complet et les essais de ses contraintes restent ouverts. La première lecture PDO des villes réussit avec le compte applicatif limité et l'accès à users est refusé comme attendu. Inscription, authentification et sauvegarde des profils restent à construire avant l'édition sur place et les demandes AJAX.
+Au 10/12, les huit pages PHP présentent les parcours avec des données fictives et des interactions JavaScript de formulaire. Le schéma initial de neuf tables est créé et contrôlé en structure localement ; son réimport complet et les essais de ses contraintes restent ouverts. La première lecture PDO des villes réussit avec le compte applicatif limité et l'accès à users est refusé comme attendu. Inscription, authentification et sauvegarde des profils restent à construire avant l'édition sur place et les demandes AJAX.
 
 - [README](../README.md) : présentation du dépôt, état synthétique et lancement local.
 - [Plan de développement](plan_dev.md) : méthode de travail, étapes, avancement et décisions à revoir.
@@ -96,9 +96,11 @@ La mise en relation est établie
 
 ### 3.1 Créer son profil
 
-**Décisions de Steve du 24/11/2026 — à implémenter.** Un identifiant de connexion correspond à un compte, un profil et un rôle courant. L'inscription crée une ligne dans `users` ; la configuration complète cette même ligne. Aucun compte ne contrôle plusieurs profils. Les catalogues de langues, intérêts et accompagnement et leurs liaisons multiples sont rattachés à `users.id`, comme les jetons de vérification. Les types et noms techniques seront précisés dans le dictionnaire de données.
+**Décisions de Steve du 24/11/2026, complétées le 10/12 après revue du retour Delmas — cible à implémenter.** Un identifiant correspond à un compte, un profil et un rôle courant. L’inscription crée une ligne dans `users` ; la configuration complète cette même ligne. Aucun compte ne contrôle plusieurs profils. Les sélections multiples restent liées à `users.id`. Le hash du jeton et son expiration seront intégrés à `users` ; la table séparée actuelle sera remplacée pendant la mise en œuvre guidée.
 
 **Inscription et accès.** L'inscription demande uniquement rôle, nom d'utilisateur, e-mail et mot de passe, avec confirmations côté formulaire. PHP convertit les lettres ASCII du nom d'utilisateur en minuscules avant contrôle d'unicité et sauvegarde. L'e-mail d'inscription est unique et privé. Avant sa vérification, seuls vérification/renvoi et déconnexion sont accessibles dans l'espace de compte ; la configuration du profil attend. Les confirmations ne sont pas stockées et seul un hash du mot de passe est conservé.
+
+**Vérification d’e-mail — décision du 10/12, à implémenter.** Le jeton expire après 24 heures. Un renvoi remplace le hash et l’expiration précédents ; une vérification réussie efface ces deux valeurs. L’e-mail d’inscription reste privé.
 
 | Champ ou sélection | Règle cible |
 | --- | --- |
@@ -106,13 +108,15 @@ La mise en relation est établie
 | Nom affiché | Distinct du nom de connexion ; obligatoire pour un profil complet, 1 à 60 caractères après suppression des espaces de début/fin. Espaces et accents autorisés. |
 | Ville universitaire | Une seule ville, celle de l'université ; obligatoire pour un profil complet. Catalogue initial : Poitiers, Bordeaux, Paris. |
 | Parcours d'études | Obligatoire pour un profil complet ; texte libre, 150 caractères maximum. Pas de champs établissement/diplôme séparés dans le premier incrément. |
-| Langues | Au moins une pour un profil complet, dans un catalogue, sans niveau. Liste initiale à proposer avant insertion des données de référence. |
+| Langues | Au moins une pour un profil complet, dans le catalogue SQL, sans niveau. Remplacer `cmn` par `zh` et Mandarin par Chinois en conservant l’ID et les associations ; décision du 10/12 non encore appliquée. |
 | Accompagnement | Au moins une catégorie pour un profil complet : besoins pour l'étudiant, aide proposée pour le parrain. Catalogue commun ci-dessous. |
 | Pays d'origine | Facultatif. |
 | Description | Facultative, 500 points de code Unicode maximum. Compteur et limite navigateur actuels en unités UTF-16 : alignement avec PHP à réaliser. |
 | Intérêts | Facultatifs, plusieurs choix dans le catalogue ci-dessous. |
-| E-mail de contact | Distinct de l'e-mail d'inscription ; facultatif à la configuration mais obligatoire avant envoi ou acceptation d'une demande. Partagé pendant le parrainage actif seulement. |
+| Moyen de contact | Téléphone en premier, E-mail en second. Ajouter un champ téléphone et stocker un seul moyen à la fois, en vidant le champ non choisi. Facultatif à la configuration mais obligatoire avant envoi ou acceptation d’une demande. Partagé uniquement entre les participants pendant leur parrainage actif ; e-mail d’inscription privé. |
 | Photo | Avatar par défaut au premier incrément ; upload facultatif reporté. |
+
+**Catalogues et rôles conservés (10/12).** Garder les quatre catalogues SQL avec leurs identifiants, codes et libellés, ainsi que les rôles lisibles `student` et `mentor`. Réexaminer un déplacement des villes vers PHP seulement si un besoin concret apparaît.
 
 **Catalogues évolutifs.** Six intérêts : sport, jeux vidéo, sorties, culture, musique et études. Sept catégories communes d'accompagnement : vie sociale et rencontres ; études et fonctionnement de l'université ; démarches administratives ; transports ; sorties et activités culturelles ; bons plans étudiants ; aides disponibles pour les étudiants. Ajouts et renommages possibles sans modification de structure ; préserver les sélections existantes lors d'une évolution et traiter explicitement le retrait d'une valeur utilisée.
 
@@ -124,9 +128,11 @@ La mise en relation est établie
 
 **Édition sur place (prévue).** Modifier, enregistrer ou annuler depuis son propre profil, sur la même page, après l'enregistrement et la relecture d'un premier profil par PHP.
 
-#### Schéma relationnel initial
+#### Schéma relationnel initial (état implémenté)
 
-Une ligne de `users` regroupe le compte et les champs du profil. La ville universitaire peut être renseignée après l’inscription. Chaque table de liaison enregistre une ligne par utilisateur et par choix. Une clé primaire composée empêche de sélectionner deux fois la même valeur.
+Le diagramme conserve les neuf tables du schéma initial, encore en place. Il ne représente pas encore les décisions du 10/12 : jeton intégré à `users`, ajout du téléphone et table unique de demandes et de leur issue. Son actualisation suivra la mise en œuvre et la validation sur une base de test séparée. Les noms et contraintes de la nouvelle table restent à préciser avec Steve.
+
+Une ligne de `users` regroupe compte et profil. Chaque liaison enregistre un choix par utilisateur ; la clé primaire composée empêche les doublons.
 
 ```mermaid
 erDiagram
@@ -155,7 +161,7 @@ L'étudiant peut sélectionner un ou plusieurs profils de parrains et envoyer un
 
 Une seule demande peut être en attente pour un même duo. L’étudiant peut retirer une demande en attente et en envoyer une nouvelle après retrait. Un refus empêche une nouvelle demande au même parrain dans le MVP.
 
-Le questionnaire fixe un maximum de trois parrains actifs par étudiant. Il retient aussi un plafond de trois demandes côté étudiant et de cinq côté parrain. Le périmètre exact de ces deux plafonds et le traitement des demandes lorsque la capacité est atteinte restent à confirmer.
+**Décisions du 10/12 — à implémenter.** Une seule table suit chaque demande et son issue. Plafonds : trois demandes sortantes en attente par étudiant, cinq demandes entrantes en attente par parrain et trois parrains actifs par étudiant. À trois parrains actifs, les autres demandes restent en attente ; leur acceptation est bloquée jusqu’à la libération d’une place. Les contrôles serveur et leurs essais devront couvrir les transitions et les acceptations concurrentes. Le détail technique de la table sera défini pendant la mise en œuvre guidée.
 
 **Retour prévu :** après confirmation de l’envoi par le serveur, la carte du parrain affiche « Ta demande est en attente » sans rechargement de la page, en conservant les informations du profil déjà visibles.
 
@@ -173,7 +179,7 @@ Il peut :
 - refuser une demande ;
 - consulter les informations pertinentes du profil avant de prendre sa décision.
 
-Après acceptation, chaque participant peut consulter l'e-mail de contact distinct renseigné par l'autre ; l'e-mail d'inscription reste privé. Cet accès est réservé aux deux participants pendant le parrainage actif. Chacun peut y mettre fin avec un motif facultatif.
+Après acceptation, chaque participant peut consulter le seul moyen de contact choisi par l’autre (téléphone ou e-mail de contact) ; l’e-mail d’inscription reste privé. Cet accès est réservé aux deux participants pendant le parrainage actif. Chacun peut y mettre fin avec un motif facultatif.
 
 **Retour prévu côté parrain :** après confirmation d’une acceptation ou d’un refus par le serveur, la carte concernée affiche le nouvel état sans rechargement. Côté étudiant, une notification d’acceptation avec un lien vers le profil du parrain est envisagée dans le lot 2. Depuis le 23/11, le footer de démonstration contient une cloche « Notifications — à venir », désactivée et sans compteur. Cette entrée prépare un futur panneau contenant les notifications autorisées fournies par PHP et des liens vers les profils ; ni le panneau ni le système de notifications ne sont implémentés. Les règles d’affichage connecté et le rafraîchissement restent à définir.
 
@@ -224,7 +230,7 @@ Les profils et les centres d'intérêt permettent de favoriser les mises en rela
 - Envoi d'une demande de parrainage
 - Réception et gestion des demandes côté parrain
 - Acceptation ou refus d’une demande, retrait d’une demande en attente et fin d’un parrainage actif
-- Partage des adresses de contact choisies pendant un parrainage actif
+- Partage du moyen de contact choisi (téléphone ou e-mail) pendant un parrainage actif
 
 ### Lot 2 — Fonctionnalités complémentaires
 
@@ -263,7 +269,7 @@ Les composants Figma utilisent le mode Lilas & citron avec l'accent `#D4FF00`. L
 
 ## 6. Version consultable et codes sources
 
-- **Version sur Azraël :** adresse à renseigner après déploiement et vérification. La publication de la première version reste à effectuer.
+- **Version hébergée :** adresse à renseigner après choix de l’hébergement, déploiement et vérification. Azraël reste une option ; Steve envisage aussi Vercel pour faciliter les déploiements et leur traçabilité. Aucun caractère obligatoire d’Azraël n’est rapporté. Compatibilité PHP/MySQL, secrets, organisation publique/privée et méthode de déploiement à vérifier avant choix. Aucune publication confirmée.
 - **Sources actuelles :** [dépôt GitHub](https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux). La version PHP de `main` est intégrée à `dev` depuis la fusion du 19/11/2026 (PR #6).
 - **Checkpoint statique :** [version HTML du 29/10/2026](https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux/tree/c453c1c). Dans cette version, `fetch()` chargeait les fragments HTML d’en-tête et de pied de page. Dans les huit pages actuelles, PHP réalise ces inclusions côté serveur et présélectionne le rôle demandé à l’inscription. Le serveur transmet ensuite le HTML au navigateur, qui exécute les interactions JavaScript.
 

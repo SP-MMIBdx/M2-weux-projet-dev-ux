@@ -28,6 +28,10 @@ Ne cocher un point qu’avec les éléments de vérification correspondants. Dis
 - [ ] Si l’authentification existe : `password_hash` / `password_verify`, renouvellement de l’identifiant de session à la connexion, invalidation à la déconnexion, expiration et cookies HttpOnly/SameSite, Secure en HTTPS ; appliquer les critères de session du plan.
 - [ ] Protéger côté serveur les requêtes modifiant l’état contre le CSRF lorsque pertinent ; ne pas vérifier seulement la présence d’un champ HTML.
 
+- [ ] Avant activation des règles convenues le 10/12 : tester le stockage d’un seul moyen de contact, son accès limité aux deux participants d’un parrainage actif, le refus après clôture/désactivation et la confidentialité de l’e-mail d’inscription.
+- [ ] Vérification d’e-mail : tester expiration à 24 heures, invalidation de l’ancien jeton après renvoi et effacement du hash et de l’expiration après succès, selon la spécification.
+- [ ] Demandes : tester les plafonds convenus et les acceptations concurrentes ; à capacité atteinte, conserver la demande en attente et refuser l’acceptation jusqu’à libération d’une place. Ces vérifications restent à effectuer.
+
 ### Entrées, base et sorties
 
 - [ ] Valider types, longueurs et valeurs autorisées côté serveur ; la validation client reste une aide de saisie.

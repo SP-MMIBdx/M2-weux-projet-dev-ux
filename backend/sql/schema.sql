@@ -41,7 +41,7 @@ VALUES
     ('de', 'Allemand'),
     ('it', 'Italien'),
     ('pt', 'Portugais'),
-    ('cmn', 'Mandarin');
+    ('zh', 'Chinois');
 
 -- Crée le catalogue des centres d’intérêt.
 CREATE TABLE interests (
@@ -90,6 +90,8 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     role VARCHAR(7) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     email_verified_at DATETIME DEFAULT NULL,
+    email_verification_token_hash BINARY(32) DEFAULT NULL,
+    email_verification_token_expires_at DATETIME DEFAULT NULL,
     mentor_approved_at DATETIME DEFAULT NULL,
     mentor_profile_hidden BOOLEAN NOT NULL DEFAULT FALSE,
     display_name VARCHAR(60) DEFAULT NULL,
@@ -98,10 +100,21 @@ CREATE TABLE users (
     country_of_origin VARCHAR(100) DEFAULT NULL,
     description VARCHAR(500) DEFAULT NULL,
     contact_email VARCHAR(254) DEFAULT NULL,
+    contact_phone VARCHAR(32) DEFAULT NULL,
     PRIMARY KEY (id),
     CONSTRAINT uq_users_username UNIQUE (username),
     CONSTRAINT uq_users_email UNIQUE (email),
+    CONSTRAINT uq_users_email_verification_token_hash
+        UNIQUE (email_verification_token_hash),
+    CONSTRAINT chk_users_email_verification_token_pair
+        CHECK (
+            (email_verification_token_hash IS NULL AND email_verification_token_expires_at IS NULL)
+            OR
+            (email_verification_token_hash IS NOT NULL AND email_verification_token_expires_at IS NOT NULL)
+        ),
     CONSTRAINT chk_users_role CHECK (role IN ('student', 'mentor')),
+    CONSTRAINT chk_users_one_contact
+        CHECK (contact_email IS NULL OR contact_phone IS NULL),
     CONSTRAINT fk_users_university_city
         FOREIGN KEY (university_city_id) REFERENCES university_cities (id)
         ON DELETE RESTRICT
@@ -144,16 +157,4 @@ CREATE TABLE user_support_categories (
     CONSTRAINT fk_user_support_categories_category
         FOREIGN KEY (support_category_id) REFERENCES support_categories (id)
         ON DELETE RESTRICT
-) ENGINE = InnoDB;
-
--- Stocke l’empreinte et la date d’expiration du jeton de vérification.
-CREATE TABLE email_verification_tokens (
-    user_id INT UNSIGNED NOT NULL,
-    token_hash BINARY(32) NOT NULL,
-    expires_at DATETIME NOT NULL,
-    PRIMARY KEY (user_id),
-    CONSTRAINT uq_email_verification_tokens_hash UNIQUE (token_hash),
-    CONSTRAINT fk_email_verification_tokens_user
-        FOREIGN KEY (user_id) REFERENCES users (id)
-        ON DELETE CASCADE
 ) ENGINE = InnoDB;

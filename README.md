@@ -4,9 +4,9 @@ Application de parrainage pour faciliter l'intégration des étudiants étranger
 
 ## État du projet
 
-Au 09/12/2026 : huit écrans PHP avec données fictives, interactions de formulaire et footer partagé. La base locale `bino` contient les neuf tables du premier schéma ; structures et catalogues vérifiés par Steve dans phpMyAdmin. Première lecture PDO réussie avec `bino_app`, limité à la lecture des villes ; accès à users refusé comme attendu. Réimport complet et essais des contraintes encore ouverts. Inscription, authentification et sauvegarde des profils restent à implémenter ; notifications et soumissions sont désactivées.
+Au 10/12/2026 : huit écrans PHP avec données fictives, interactions de formulaire et footer partagé. La base locale `bino` contient les neuf tables du premier schéma ; structures et catalogues vérifiés par Steve dans phpMyAdmin. Première lecture PDO réussie avec `bino_app`, limité à la lecture des villes ; accès à users refusé comme attendu. Réimport complet et essais des contraintes encore ouverts. Inscription, authentification et sauvegarde des profils restent à implémenter ; notifications et soumissions sont désactivées.
 
-**Prochaine étape :** validation serveur de l’inscription, sans écriture au premier incrément ; compte non vérifié et vérification d’e-mail ensuite. Voir les [priorités](docs/plan_dev.md#priorités-actuelles) et les [vérifications](docs/dev_log.md).
+**Prochaine étape :** mise en œuvre guidée des décisions validées le 10/12, puis import, contraintes et droits PDO sur une base de test séparée. Choix de l’hébergement et publication après validation du schéma, avant reprise de l’inscription. Voir les [priorités](docs/plan_dev.md#priorités-actuelles), la [spécification](docs/documentation_technique.md) et les [vérifications](docs/dev_log.md).
 
 **Stack :** PHP 8, HTML/CSS, JavaScript ES2017 et zxcvbn-ts local à l'inscription ; MySQL et première connexion PDO vérifiée. Aucun framework, ORM ou build frontend.
 
@@ -41,4 +41,4 @@ Ouvrir [l'accueil](http://127.0.0.1:8000/). Ctrl+C arrête le serveur. Le rendu 
 | [Maquettes V2 — Lilas & citron, composants et écrans](docs/wireframes/MAQUETTES_V2_LILAS_CITRON.pdf) | Référence colorée actuelle : composants, Accueil et Flux étudiant en ordinateur/mobile. |
 | [AGENTS.md](AGENTS.md) | Point d'entrée des agents. |
 
-La publication sur Azraël et son URL vérifiée restent à préparer.
+Hébergement à choisir : Azraël reste une option ; Vercel est envisagé par Steve pour les déploiements et leur traçabilité. Compatibilité PHP/MySQL et workflow à vérifier avant décision ; aucune publication ni URL vérifiée confirmée.
