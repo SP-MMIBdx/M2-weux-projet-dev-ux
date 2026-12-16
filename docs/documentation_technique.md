@@ -18,6 +18,7 @@ Ce document décrit le périmètre fonctionnel visé, les scénarios d’utilisa
 Au 16/12, les huit pages PHP restent un prototype à données fictives. Le schéma révisé de huit tables est commité sur main (`28e9287`) ; Steve confirme sa reconstruction/import local, les catalogues et trois rejets de contraintes dans une transaction annulée. PDO lit les villes et l’accès à users reste refusé selon les droits actuels. Détails et limites dans le journal. Inscription, vérification d’e-mail, authentification et profils persistants restent à construire.
 
 - [README](../README.md) : présentation du dépôt, état synthétique et lancement local.
+- [Plan PHP](plan_php.md) : étapes serveur proposées, critères de passage et checkpoint avant publication.
 - [Plan de développement](plan_dev.md) : méthode de travail, étapes, avancement et décisions à revoir.
 - [Journal de développement](dev_log.md) : changements chronologiques, vérifications et rôle de l’IA.
 - [Wireframes V1](wireframes/WIREFRAME_V1.pdf) : référence fonctionnelle initiale.
@@ -144,7 +145,63 @@ erDiagram
     interests ||--o{ user_interests : "intérêt choisi"
     users ||--o{ user_support_categories : "sélectionne"
     support_categories ||--o{ user_support_categories : "catégorie choisie"
+
+    university_cities {
+        INT id PK "UNSIGNED, AUTO_INCREMENT"
+        VARCHAR(40) code UK
+        VARCHAR(100) label
+    }
+    users {
+        INT id PK "UNSIGNED, AUTO_INCREMENT"
+        VARCHAR(24) username UK
+        VARCHAR(254) email UK "inscription, privé"
+        VARCHAR(255) password_hash
+        VARCHAR(7) role "student ou mentor"
+        DATETIME email_verified_at "NULL autorisé"
+        BINARY(32) email_verification_token_hash UK "NULL autorisé"
+        DATETIME email_verification_token_expires_at "NULL autorisé"
+        DATETIME mentor_approved_at "NULL autorisé"
+        BOOLEAN mentor_profile_hidden "FALSE par défaut"
+        VARCHAR(60) display_name "NULL autorisé"
+        INT university_city_id FK "UNSIGNED, NULL autorisé"
+        VARCHAR(150) studies "NULL autorisé"
+        VARCHAR(100) country_of_origin "NULL autorisé"
+        VARCHAR(500) description "NULL autorisé"
+        VARCHAR(254) contact_email "NULL autorisé"
+        VARCHAR(32) contact_phone "NULL autorisé"
+    }
+    languages {
+        INT id PK "UNSIGNED, AUTO_INCREMENT"
+        VARCHAR(40) code UK
+        VARCHAR(100) label
+    }
+    user_languages {
+        INT user_id PK, FK "UNSIGNED"
+        INT language_id PK, FK "UNSIGNED"
+    }
+    interests {
+        INT id PK "UNSIGNED, AUTO_INCREMENT"
+        VARCHAR(40) code UK
+        VARCHAR(100) label
+    }
+    user_interests {
+        INT user_id PK, FK "UNSIGNED"
+        INT interest_id PK, FK "UNSIGNED"
+    }
+    support_categories {
+        INT id PK "UNSIGNED, AUTO_INCREMENT"
+        VARCHAR(40) code UK
+        VARCHAR(100) label
+    }
+    user_support_categories {
+        INT user_id PK, FK "UNSIGNED"
+        INT support_category_id PK, FK "UNSIGNED"
+    }
 ```
+
+**Lecture du diagramme.** PK : clé primaire ; FK : clé étrangère ; UK : contrainte d’unicité. Dans les trois liaisons, les deux champs forment ensemble la PK et sont aussi des FK : un utilisateur peut avoir plusieurs choix, sans doublon du même couple. Une ville peut correspondre à zéro ou plusieurs comptes ; chaque compte a zéro ou une ville, requise par PHP pour un profil complet. Les catalogues et leurs liaisons représentent les relations plusieurs-à-plusieurs.
+
+Les champs sans mention NULL sont obligatoires en SQL. Pour users, hash de vérification et expiration doivent être tous deux NULL ou tous deux renseignés ; le hash non NULL est unique. Au plus un contact peut être renseigné, mais les deux peuvent être NULL tant que le profil n’en a pas besoin. Les CHECK et règles de collation exactes restent dans le SQL ; les limites métier et les droits ne se déduisent pas du diagramme.
 
 Un compte porte au plus un jeton dans sa ligne users. Sa suppression retire ses champs et ses sélections associées ; une valeur de catalogue utilisée reste protégée par clé étrangère. [Schéma SQL](../backend/sql/schema.sql)
 
@@ -268,7 +325,7 @@ Les composants Figma utilisent le mode Lilas & citron avec l'accent `#D4FF00`. L
 
 ## 6. Version consultable et codes sources
 
-- **Version hébergée :** adresse à renseigner après choix de l’hébergement, déploiement et vérification. Azraël reste une option ; Steve envisage aussi Vercel pour faciliter les déploiements et leur traçabilité. Aucun caractère obligatoire d’Azraël n’est rapporté. Compatibilité PHP/MySQL, secrets, organisation publique/privée et méthode de déploiement à vérifier avant choix. Aucune publication confirmée.
+- **Version hébergée :** publication différée par décision de Steve du 16/12 jusqu’au checkpoint local fonctionnel compte/profil et aux contrôles PHP/sécurité du [plan PHP](plan_php.md#checkpoint-avant-déploiement). L’import SQL réussi ne suffit pas à ce checkpoint. Azraël et l’option Vercel restent ouvertes ; choix, compatibilité PHP/MySQL et workflow de déploiement traçable à évaluer ensuite. Aucune URL publiée confirmée.
 - **Sources actuelles :** [dépôt GitHub](https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux). La version PHP de `main` est intégrée à `dev` depuis la fusion du 19/11/2026 (PR #6).
 - **Checkpoint statique :** [version HTML du 29/10/2026](https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux/tree/c453c1c). Dans cette version, `fetch()` chargeait les fragments HTML d’en-tête et de pied de page. Dans les huit pages actuelles, PHP réalise ces inclusions côté serveur et présélectionne le rôle demandé à l’inscription. Le serveur transmet ensuite le HTML au navigateur, qui exécute les interactions JavaScript.
 
