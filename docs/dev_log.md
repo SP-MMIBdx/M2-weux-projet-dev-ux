@@ -8,6 +8,10 @@ Pendant la journée, ajouter seulement des points courts. En fin de journée, St
 
 ## Jalons et limites conservés
 
+### Points du 30/12/2026 — en cours de journée
+
+- P0/P1 : Steve saisit les premiers blocs expliqués par l’IA dans `createprofile.php` : collection d’erreurs, détection POST, paramètres de session strict/cookie uniquement et commentaires de présélection du rôle. IA : diff relu, lint PHP 8.3.14 et `git diff --check` réussis ; lint également rapporté réussi par Steve. Avertissement local Xdebug : fichier de log inaccessible. Session non démarrée, cookie/CSRF et validation des champs non implémentés ; aucun essai navigateur ni accès SQL pour cet incrément. Staging et commit laissés à Steve.
+
 | Période | Résultat et éléments de vérification |
 | --- | --- |
 | Octobre — prototype et migration PHP | Huit écrans, SVG et composants CSS construits depuis les wireframes ; migration vers inclusions privées et racine `frontend/public/`. Lint/rendu/liens et essais ciblés de navigation, clavier et largeurs 320/375/768/1280 px consignés dans l'archive. Ces résultats ne valent pas recette de la version actuelle. |

@@ -1,6 +1,20 @@
 <?php
+// Refuse les identifiants de session inconnus du serveur.
+ini_set('session.use_strict_mode', '1');
+
+// Accepte l’identifiant de session uniquement par cookie.
+ini_set('session.use_only_cookies', '1');
+
+// Prépare la collection des erreurs de validation.
+$errors = [];
+
+// Identifie une soumission du formulaire.
+$isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+
+// Lit le rôle demandé dans l’URL pour présélectionner le formulaire.
 $role = $_GET['role'] ?? '';
 
+// Ignore toute valeur hors des deux rôles autorisés pour la présélection.
 if (!in_array($role, ['etudiant', 'parrain'], true)) {
     $role = '';
 }
