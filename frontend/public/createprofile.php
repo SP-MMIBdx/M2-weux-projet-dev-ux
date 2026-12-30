@@ -5,11 +5,36 @@ ini_set('session.use_strict_mode', '1');
 // Accepte l’identifiant de session uniquement par cookie.
 ini_set('session.use_only_cookies', '1');
 
+// Configure le cookie de session pour le serveur local HTTP.
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure' => false,
+]);
+
+// Démarre une session ou reprend celle identifiée par le cookie.
+session_start();
+
+// Crée un jeton CSRF seulement si la session n’en possède pas encore.
+if (!isset($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 // Prépare la collection des erreurs de validation.
 $errors = [];
 
 // Identifie une soumission du formulaire.
 $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+
+// Vérifie le jeton CSRF avant de traiter les champs soumis.
+if ($isPost) {
+    $submittedToken = $_POST['csrf_token'] ?? null;
+
+    if (!is_string($submittedToken) ||
+        !hash_equals($_SESSION['csrf_token'], $submittedToken)) {
+        $errors['csrf_token'] = 'La vérification du formulaire a échoué. Réessaie.';
+    }
+}
 
 // Lit le rôle demandé dans l’URL pour présélectionner le formulaire.
 $role = $_GET['role'] ?? '';
@@ -40,9 +65,21 @@ if (!in_array($role, ['etudiant', 'parrain'], true)) {
     <main class="auth-page">
         <h1>Crée ton compte</h1>
 
+        <!-- Affiche l’erreur si la vérification du jeton CSRF a échoué. -->
+        <?php if (isset($errors['csrf_token'])): ?>
+            <p id="registration-error" role="alert">
+                <?= htmlspecialchars($errors['csrf_token'], ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>
+
         <img class="auth-avatar" src="assets/images/avatar-default.svg" alt="" width="64" height="64" />
 
         <form class="auth-form" method="post" aria-describedby="registration-note">
+
+            <!-- Transmet le jeton pour sa future vérification côté serveur. -->
+            <input type="hidden" name="csrf_token"
+                value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>" />
+
             <p id="registration-note">
                 Tous les champs sont obligatoires. Maquette : la création de compte n’est pas encore disponible.
             </p>
