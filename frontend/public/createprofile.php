@@ -30,9 +30,23 @@ $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 if ($isPost) {
     $submittedToken = $_POST['csrf_token'] ?? null;
 
-    if (!is_string($submittedToken) ||
-        !hash_equals($_SESSION['csrf_token'], $submittedToken)) {
+    if (
+        !is_string($submittedToken) ||
+        !hash_equals($_SESSION['csrf_token'], $submittedToken)
+    ) {
         $errors['csrf_token'] = 'La vérification du formulaire a échoué. Réessaie.';
+    } else {
+        // Contrôle le rôle soumis avant de le convertir pour le serveur.
+        $submittedRole = $_POST['role'] ?? null;
+
+        if (
+            !is_string($submittedRole) ||
+            !in_array($submittedRole, ['etudiant', 'parrain'], true)
+        ) {
+            $errors['role'] = 'Choisis un type de compte valide.';
+        } else {
+            $accountRole = $submittedRole === 'etudiant' ? 'student' : 'mentor';
+        }
     }
 }
 
@@ -87,11 +101,17 @@ if (!in_array($role, ['etudiant', 'parrain'], true)) {
             <div class="form-panel">
                 <div class="form-field">
                     <label for="register-role">Type de compte</label>
-                    <select id="register-role" name="role" required>
+                    <!-- Relie le choix du rôle à son message de validation. -->
+                    <select id="register-role" name="role" aria-describedby="register-role-error"
+                        aria-invalid="<?= isset($errors['role']) ? 'true' : 'false' ?>" required>
                         <option value="" disabled <?= $role === '' ? 'selected' : '' ?>>Choisis ton type de compte</option>
                         <option value="etudiant" <?= $role === 'etudiant' ? 'selected' : '' ?>>Étudiant accompagné</option>
                         <option value="parrain" <?= $role === 'parrain' ? 'selected' : '' ?>>Parrain</option>
                     </select>
+                    <!-- Affiche le message associé au rôle, ou un texte vide sans erreur. -->
+                    <p id="register-role-error">
+                        <?= htmlspecialchars($errors['role'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    </p>
                 </div>
             </div>
 

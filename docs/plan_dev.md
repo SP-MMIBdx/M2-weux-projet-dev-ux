@@ -11,7 +11,7 @@ Le [plan PHP](plan_php.md) est un document temporaire pour l’échange avec Del
 
 ### Prochain incrément et arbitrages
 
-Point de départ : `createprofile.php` ne traite pas de POST ; `connectDatabase()` existe et le compte applicatif lit seulement les villes. Préparer les traitements avant le rendu HTML, garder les fonctions privées dans `backend/` et convenir de leurs noms avant création.
+Point de reprise : `createprofile.php` prépare une session anonyme, contrôle le jeton CSRF et valide le rôle soumis uniquement après réussite de ce contrôle. Le rôle autorisé est converti en `student`/`mentor` et son erreur reliée au champ ; les preuves et limites restent dans le journal. Prochain petit incrément : conserver le rôle soumis autorisé à l’affichage après POST, puis valider le nom d’utilisateur. `connectDatabase()` existe et le compte applicatif lit seulement les villes. Garder les traitements avant le rendu HTML, les fonctions privées dans `backend/` et convenir de leurs noms avant création.
 
 Pour P1, contrôler les six champs du formulaire, rejeter les tableaux/valeurs manquantes, convertir `etudiant`/`parrain` vers `student`/`mentor` et normaliser le nom d’utilisateur ASCII en minuscules. Ne pas modifier le mot de passe. Conserver seulement les champs non sensibles encodés en cas d’erreur. Le premier essai ne crée aucune ligne et n’exige aucun droit SQL supplémentaire. Après une future écriture réussie, rediriger pour éviter une nouvelle soumission au rafraîchissement.
 
