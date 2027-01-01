@@ -32,6 +32,10 @@ $role = '';
 // Initialise le nom d’utilisateur affiché dans le formulaire.
 $username = '';
 
+// Initialise les adresses réaffichées dans le formulaire.
+$email = '';
+$emailConfirmation = '';
+
 // Utilise le rôle de l’URL uniquement lors de l’affichage initial.
 if (!$isPost) {
     $role = $_GET['role'] ?? '';
@@ -81,6 +85,26 @@ if ($isPost) {
             if (preg_match('/\A[a-z0-9_-]{1,24}\z/', $username) !== 1) {
                 $errors['username'] = 'Utilise 1 à 24 caractères : lettres sans accent, chiffres, _ ou -, sans espace.';
             }
+        }
+
+        // Lit l’adresse e-mail et sa confirmation.
+        $submittedEmail = $_POST['email'] ?? null;
+        $submittedEmailConfirmation = $_POST['email_confirmation'] ?? null;
+
+        // Refuse une adresse absente ou non textuelle avant tout traitement.
+        if (!is_string($submittedEmail)) {
+            $errors['email'] = 'Saisis une adresse e-mail valide.';
+        } else {
+            // Retire les espaces périphériques sans modifier la casse.
+            $email = trim($submittedEmail);
+        }
+
+        // Contrôle séparément le type de la confirmation.
+        if (!is_string($submittedEmailConfirmation)) {
+            $errors['email_confirmation'] = 'Confirme ton adresse e-mail.';
+        } else {
+            // Applique le même traitement à la confirmation.
+            $emailConfirmation = trim($submittedEmailConfirmation);
         }
     }
 }

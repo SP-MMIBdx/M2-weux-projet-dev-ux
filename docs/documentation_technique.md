@@ -101,6 +101,8 @@ La mise en relation est établie
 
 **Inscription et accès.** L'inscription demande uniquement rôle, nom d'utilisateur, e-mail et mot de passe, avec confirmations côté formulaire. PHP convertit les lettres ASCII du nom d'utilisateur en minuscules avant contrôle d'unicité et sauvegarde. L'e-mail d'inscription est unique et privé. Avant sa vérification, seuls vérification/renvoi et déconnexion sont accessibles dans l'espace de compte ; la configuration du profil attend. Les confirmations ne sont pas stockées et seul un hash du mot de passe est conservé.
 
+**Validation de l’e-mail — accord de Steve du 01/01/2027, à implémenter.** Adresse et confirmation obligatoires, chaînes non vides après `trim()` ; valeurs absentes ou tableaux refusés. Maximum 254 caractères par valeur, adresses ASCII validées avec `FILTER_VALIDATE_EMAIL` sans option Unicode ni conversion de domaine internationalisé. Casse conservée, confirmation comparée exactement après trim ; pas de conversion en minuscules. Réaffichage des deux valeurs encodé en HTML, aucune adresse réelle dans les journaux de test. Aligner le retour JavaScript des seuls champs e-mail sur ce traitement ; ne pas modifier la comparaison exacte des mots de passe. Le contrôle de format ne prouve ni l’existence de la boîte ni sa possession : ces points relèvent de la vérification ultérieure par e-mail. L’unicité reste une contrainte distincte à traiter lors des écritures futures, sans changement SQL décidé ici.
+
 **Vérification d’e-mail — décision du 10/12, à implémenter.** Le jeton expire après 24 heures. Un renvoi remplace le hash et l’expiration précédents ; une vérification réussie efface ces deux valeurs. L’e-mail d’inscription reste privé.
 
 | Champ ou sélection | Règle cible |
