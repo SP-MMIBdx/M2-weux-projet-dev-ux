@@ -7,9 +7,9 @@ ini_set('session.use_only_cookies', '1');
 
 // Configure le cookie de session pour le serveur local HTTP.
 session_set_cookie_params([
-    'httponly' => true,
-    'samesite' => 'Lax',
-    'secure' => false,
+    'httponly' => true, // Empêche JavaScript de lire le cookie de session.
+    'samesite' => 'Lax', // Limite l’envoi du cookie dans les contextes intersites.
+    'secure' => false, // Autorise HTTP en local ; activer Secure sur HTTPS.
 ]);
 
 // Démarre une session ou reprend celle identifiée par le cookie.
@@ -25,6 +25,19 @@ $errors = [];
 
 // Identifie une soumission du formulaire.
 $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+
+// Initialise le choix affiché dans le formulaire.
+$role = '';
+
+// Utilise le rôle de l’URL uniquement lors de l’affichage initial.
+if (!$isPost) {
+    $role = $_GET['role'] ?? '';
+
+    // Ignore les valeurs hors des deux rôles autorisés pour la présélection.
+    if (!in_array($role, ['etudiant', 'parrain'], true)) {
+        $role = '';
+    }
+}
 
 // Vérifie le jeton CSRF avant de traiter les champs soumis.
 if ($isPost) {
@@ -45,17 +58,13 @@ if ($isPost) {
         ) {
             $errors['role'] = 'Choisis un type de compte valide.';
         } else {
+            // Conserve le rôle validé pour le réaffichage du formulaire.
+            $role = $submittedRole;
+
+            // Convertit le choix du formulaire en rôle utilisé côté serveur.
             $accountRole = $submittedRole === 'etudiant' ? 'student' : 'mentor';
         }
     }
-}
-
-// Lit le rôle demandé dans l’URL pour présélectionner le formulaire.
-$role = $_GET['role'] ?? '';
-
-// Ignore toute valeur hors des deux rôles autorisés pour la présélection.
-if (!in_array($role, ['etudiant', 'parrain'], true)) {
-    $role = '';
 }
 ?>
 
@@ -90,7 +99,7 @@ if (!in_array($role, ['etudiant', 'parrain'], true)) {
 
         <form class="auth-form" method="post" aria-describedby="registration-note">
 
-            <!-- Transmet le jeton pour sa future vérification côté serveur. -->
+            <!-- Transmet le jeton de session pour sa vérification lors du POST. -->
             <input type="hidden" name="csrf_token"
                 value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>" />
 
@@ -104,8 +113,10 @@ if (!in_array($role, ['etudiant', 'parrain'], true)) {
                     <!-- Relie le choix du rôle à son message de validation. -->
                     <select id="register-role" name="role" aria-describedby="register-role-error"
                         aria-invalid="<?= isset($errors['role']) ? 'true' : 'false' ?>" required>
-                        <option value="" disabled <?= $role === '' ? 'selected' : '' ?>>Choisis ton type de compte</option>
-                        <option value="etudiant" <?= $role === 'etudiant' ? 'selected' : '' ?>>Étudiant accompagné</option>
+                        <option value="" disabled <?= $role === '' ? 'selected' : '' ?>>Choisis ton type de
+                            compte</option>
+                        <option value="etudiant" <?= $role === 'etudiant' ? 'selected' : '' ?>>Étudiant
+                            accompagné</option>
                         <option value="parrain" <?= $role === 'parrain' ? 'selected' : '' ?>>Parrain</option>
                     </select>
                     <!-- Affiche le message associé au rôle, ou un texte vide sans erreur. -->
