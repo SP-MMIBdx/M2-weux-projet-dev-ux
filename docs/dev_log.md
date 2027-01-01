@@ -36,6 +36,8 @@ Pendant la journée, ajouter seulement des points courts. En fin de journée, St
 
 - Premier bloc e-mail saisi par Steve : valeurs initiales, lecture des deux champs, rejet des valeurs absentes/non textuelles avant `trim()`, dans la branche CSRF valide et indépendamment des erreurs de rôle/username. Steve rapporte lint et affichage normal réussis ; IA vérifie placement et commentaires, corrige sur demande ligne vide et indentation, lint et `git diff --check` réussis (avertissement Xdebug inchangé). Vide après trim, longueur, format, concordance, raccordement HTML/JS et tests HTTP e-mail restent à faire ; aucune écriture BDD. Commit préparé pour Steve, non effectué par l’IA.
 
+- Suite e-mail principal : Steve saisit les rejets vide après trim, longueur supérieure à 254 et format invalide avec `FILTER_VALIDATE_EMAIL`, puis raccorde la valeur encodée, `aria-invalid`, la description et une zone d’erreur distincte de la confirmation JavaScript. Steve rapporte lint et affichage normal pour le bloc PHP ; IA relit placement/markup/commentaires, corrige l’indentation du message CSRF et vérifie lint/espaces Git (réussis, avertissement Xdebug inchangé). Tests HTTP du champ e-mail non encore exécutés ; confirmation limitée à lecture/type/trim, comparaison et alignement JS encore absents. Aucune écriture SQL ; checkpoint à commiter par Steve.
+
 | Période | Résultat et éléments de vérification |
 | --- | --- |
 | Octobre — prototype et migration PHP | Huit écrans, SVG et composants CSS construits depuis les wireframes ; migration vers inclusions privées et racine `frontend/public/`. Lint/rendu/liens et essais ciblés de navigation, clavier et largeurs 320/375/768/1280 px consignés dans l'archive. Ces résultats ne valent pas recette de la version actuelle. |

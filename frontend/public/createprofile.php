@@ -97,6 +97,15 @@ if ($isPost) {
         } else {
             // Retire les espaces périphériques sans modifier la casse.
             $email = trim($submittedEmail);
+
+            // Signale la première erreur : absence, longueur ou format.
+            if ($email === '') {
+                $errors['email'] = 'Saisis ton adresse e-mail.';
+            } elseif (strlen($email) > 254) {
+                $errors['email'] = 'L’adresse e-mail ne doit pas dépasser 254 caractères.';
+            } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+                $errors['email'] = 'Saisis une adresse e-mail valide.';
+            }
         }
 
         // Contrôle séparément le type de la confirmation.
@@ -191,7 +200,16 @@ if ($isPost) {
             <div class="form-panel">
                 <div class="form-field">
                     <label for="register-email">Adresse e-mail</label>
-                    <input type="email" id="register-email" name="email" autocomplete="email" required />
+                    <!-- Réaffiche l’adresse traitée et indique son état de validation serveur. -->
+                    <input type="email" id="register-email" name="email" autocomplete="email" maxlength="254"
+                        value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
+                        aria-invalid="<?= isset($errors['email']) ? 'true' : 'false' ?>"
+                        aria-describedby="register-email-error" required />
+
+                    <!-- Affiche l’erreur serveur sans modifier le retour JavaScript de confirmation. -->
+                    <p id="register-email-error">
+                        <?= htmlspecialchars($errors['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    </p>
                 </div>
 
                 <div class="form-field">
