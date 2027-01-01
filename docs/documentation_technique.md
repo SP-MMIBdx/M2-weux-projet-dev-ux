@@ -4,7 +4,7 @@
 
 - **Titre de travail :** Binô (provisoire)
 - **Membres du groupe :** Alexandre, Ange, Steve
-- **Date de mise à jour du document :** 16/12/2026
+- **Date de mise à jour du document :** 01/01/2027
 - **Adresse :** https://github.com/SP-MMIBdx/M2-weux-projet-dev-ux
 
 ### Pitch
@@ -15,7 +15,7 @@ Une application de parrainage destinée aux étudiants étrangers arrivant en Fr
 
 Ce document décrit le périmètre fonctionnel visé, les scénarios d’utilisation et les lots prévus ; il ne constitue pas un inventaire des fonctionnalités déjà implémentées.
 
-Au 16/12, les huit pages PHP restent un prototype à données fictives. Le schéma révisé de huit tables est commité sur main (`28e9287`) ; Steve confirme sa reconstruction/import local, les catalogues et trois rejets de contraintes dans une transaction annulée. PDO lit les villes et l’accès à users reste refusé selon les droits actuels. Détails et limites dans le journal. Inscription, vérification d’e-mail, authentification et profils persistants restent à construire.
+Au 01/01, les huit pages PHP restent un prototype à données fictives. L’inscription comporte session anonyme, contrôle CSRF et validation des six champs avec erreurs encodées ; tests ciblés consignés dans le journal, sans recette globale. Soumission désactivée ; réponse de succès de validation seule et revue des retours après POST encore à terminer. Le schéma de huit tables et les essais SQL/PDO du 16/12 restent la base validée. Création de compte, hachage, vérification d’e-mail, authentification et profils persistants ne sont pas implémentés.
 
 - [README](../README.md) : présentation du dépôt, état synthétique et lancement local.
 - [Plan PHP](plan_php.md) : synthèse temporaire pour l’échange avec l’enseignant, à retirer après intégration des retours dans les références du projet.

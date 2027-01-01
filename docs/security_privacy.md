@@ -8,7 +8,7 @@ Appliquer les points lorsque la fonctionnalité concernée existe. Il s’agit d
 
 Le [plan de développement](plan_dev.md) indique quand construire et vérifier les protections. Cette checklist rassemble les contrôles transversaux ; le [journal](dev_log.md) conserve leurs résultats, auteurs et limites, sans recopier toute la liste à chaque étape.
 
-Les pages PHP restent des prototypes à données fictives et soumissions désactivées. Au 16/12, Steve confirme l’import local des huit tables du schéma révisé, une transaction valide puis annulée et le rejet de trois cas : deux contacts simultanés, hash sans expiration et hash dupliqué. Lecture PDO des villes réussie et accès à users refusé sous les droits actuels. Ces essais ciblés ne vérifient ni toutes les contraintes ni les autorisations applicatives. Validation PHP, vérification d’e-mail, authentification, sessions, uploads et persistance applicative restent à construire ; détails dans le journal.
+Au 01/01, l’inscription dispose de paramètres de session anonyme, d’un contrôle CSRF et de validations PHP des six champs ; tests ciblés et limites dans le journal. Secure reste désactivé pour HTTP local et devra être adapté à HTTPS. La soumission reste désactivée : aucune création de compte, aucun hachage ni authentification ; revue navigateur/accessibilité après POST et blocklist restent ouvertes. Les tests de contraintes SQL et de droits PDO du 16/12 sont conservés. Ces vérifications partielles ne constituent pas une validation globale ; les autres parcours restent des prototypes.
 
 | Résultat de revue | À consigner pour le point concerné |
 | --- | --- |

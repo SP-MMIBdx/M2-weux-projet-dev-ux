@@ -2,7 +2,7 @@
 
 ## Priorités actuelles
 
-1. Reprendre P0/P1 : préparer les protections du formulaire et valider l’inscription côté PHP sans écriture.
+1. Clore P1 : revoir dans le navigateur les erreurs serveur après POST, les valeurs non sensibles conservées et les annonces accessibles ; convenir du retour de succès de validation seule avant activation délibérée de la soumission. Les six champs et le contrôle CSRF sont implémentés, avec essais ciblés consignés dans le journal.
 2. Construire ensuite le compte non vérifié, la vérification d’e-mail, les sessions et le profil persistant (P2–P5).
 3. Concevoir la table de parrainage avant les traitements de demandes (P6), sans bloquer le parcours compte/profil.
 4. Différer publication et choix d’hébergement jusqu’au [checkpoint local](plan_php.md#checkpoint-avant-déploiement).
@@ -11,11 +11,11 @@ Le [plan PHP](plan_php.md) est un document temporaire pour l’échange avec Del
 
 ### Prochain incrément et arbitrages
 
-Point de reprise : `createprofile.php` prépare une session anonyme, contrôle le jeton CSRF et valide les six champs sans écriture BDD. Les essais ciblés et retours JS sont consignés dans le journal avec leurs limites ; 48 cas HTTP mots de passe réussis, avec erreurs reliées aux champs et absence de restitution contrôlée. Prochain contrôle : revoir dans le navigateur les erreurs serveur après POST, les valeurs non sensibles conservées et les annonces accessibles ; convenir ensuite du retour de succès de validation seule avant activation délibérée du formulaire. La liste de refus des mots de passe reste à définir avant vraies inscriptions. `connectDatabase()` existe et le compte applicatif lit seulement les villes. Garder les traitements avant le rendu HTML, les fonctions privées dans `backend/` et convenir de leurs noms avant création.
+Point de reprise : checkpoint `f5b0959` sur main, propre avant consolidation du 01/01. Session anonyme/CSRF et validation des six champs sont implémentés ; aucun compte créé, bouton désactivé. Revue navigateur après POST et réponse de succès de validation seule restent à convenir/vérifier. `connectDatabase()` existe ; droits applicatifs inchangés, limités aux villes. Garder les traitements avant le rendu et préciser les fonctions privées au moment utile.
 
-Pour P1, contrôler les six champs du formulaire, rejeter les tableaux/valeurs manquantes, convertir `etudiant`/`parrain` vers `student`/`mentor` et normaliser le nom d’utilisateur ASCII en minuscules. Ne pas modifier le mot de passe. Conserver seulement les champs non sensibles encodés en cas d’erreur. Le premier essai ne crée aucune ligne et n’exige aucun droit SQL supplémentaire. Après une future écriture réussie, rediriger pour éviter une nouvelle soumission au rafraîchissement.
+Pour la clôture de P1, s’appuyer sur les règles de la spécification et les résultats du journal sans refaire les incréments validés. Tester les retours du formulaire dans le navigateur ; ne jamais restituer les mots de passe. Après une future écriture réussie, prévoir une redirection pour éviter la répétition du POST.
 
-Règles d’e-mail et confirmation convenues avec Steve le 01/01/2027 et consignées en section 3.1 de la spécification ; contrôles PHP et comparaison exacte après trim testés par HTTP. Politique de mot de passe désormais convenue au même emplacement : commencer par lecture/type, puis UTF-8/contrôles/longueur et confirmation exacte, raccordement des erreurs et tests ciblés. Avant vraies inscriptions : définir la liste de refus et vérifier Argon2id sur les environnements cibles ; revoir aussi les tâches zxcvbn signalées ci-dessous. Préciser ensuite session restreinte avant vérification, destinations des réponses, limites de tentatives/renvois et moyen d’envoi effectif. Les protections et essais transversaux restent dans la section sécurité ci-dessous et dans la checklist.
+Règles d’e-mail et mot de passe convenues avec Steve le 01/01 en section 3.1, implémentées et testées par cas ciblés. Avant vraies inscriptions : compléter la blocklist des mots de passe, vérifier Argon2id sur les cibles et choisir/documenter les paramètres ; revoir les tâches zxcvbn ci-dessous. Avant l’incrément de création de compte, préciser session restreinte avant vérification, destinations des réponses, limites de tentatives/renvois et envoi effectif d’e-mails. Les protections transversales restent dans la checklist.
 
 Références : [règles produit et diagramme](documentation_technique.md), [SQL écrit](../backend/sql/schema.sql), [preuves et limites](dev_log.md). Environnement confirmé : PHP 8.3.14, MySQL 9.1.0, phpMyAdmin 5.2.1.
 

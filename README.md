@@ -4,9 +4,9 @@ Application de parrainage pour faciliter l'intégration des étudiants étranger
 
 ## État du projet
 
-Au 16/12/2026 : huit écrans PHP avec données fictives et interactions de formulaire. Le schéma révisé est commité sur `main` (`28e9287`) ; Steve confirme la reconstruction locale de `bino`, l’import des huit tables et des catalogues, ainsi que des essais ciblés de contraintes avec rollback. PDO lit toujours les villes et refuse l’accès à `users` sous les droits actuels. Inscription, authentification et profils persistants restent à construire ; soumissions et notifications désactivées.
+Au 01/01/2027 : huit écrans PHP encore à données fictives. L’inscription prépare session/CSRF, valide les six champs et affiche les erreurs serveur ; essais ciblés consignés dans le journal, revue navigateur/accessibilité après POST encore à compléter. Le schéma de huit tables et les essais SQL/PDO du 16/12 sont conservés. Soumission désactivée ; aucun compte créé, hachage, authentification ou profil persistant.
 
-**Prochaine étape :** préparer et valider l’inscription PHP sans écriture. Voir les [priorités](docs/plan_dev.md#priorités-actuelles), le [plan PHP](docs/plan_php.md) et les [preuves de validation](docs/dev_log.md).
+**Prochaine étape :** terminer la revue des retours après POST et convenir du succès de validation seule, puis préparer les dépendances avant création de compte. Voir les [priorités](docs/plan_dev.md#priorités-actuelles), le [plan PHP temporaire](docs/plan_php.md) et les [preuves de validation](docs/dev_log.md).
 
 **Stack :** PHP 8, HTML/CSS, JavaScript ES2017 et zxcvbn-ts local à l'inscription ; MySQL et première connexion PDO vérifiée. Aucun framework, ORM ou build frontend.
 
