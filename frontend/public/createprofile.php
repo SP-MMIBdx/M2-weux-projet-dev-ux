@@ -133,6 +133,20 @@ if ($isPost) {
         ) {
             $errors['email_confirmation'] = 'Les adresses e-mail ne correspondent pas.';
         }
+
+        // Lit les mots de passe sans modifier leur contenu.
+        $submittedPassword = $_POST['password'] ?? null;
+        $submittedPasswordConfirmation = $_POST['password_confirmation'] ?? null;
+
+        // Refuse un mot de passe absent ou non textuel.
+        if (!is_string($submittedPassword)) {
+            $errors['password'] = 'Saisis un mot de passe valide.';
+        }
+
+        // Contrôle séparément le type de la confirmation.
+        if (!is_string($submittedPasswordConfirmation)) {
+            $errors['password_confirmation'] = 'Confirme ton mot de passe.';
+        }
     }
 }
 
