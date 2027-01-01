@@ -292,8 +292,22 @@ if ($isPost) {
             <div class="form-panel">
                 <div class="form-field">
                     <label for="register-password">Mot de passe</label>
+                    <!-- Signale l’erreur sans réafficher le mot de passe saisi. -->
                     <input type="password" id="register-password" name="password" autocomplete="new-password"
-                        aria-describedby="register-password-strength" required />
+                        aria-invalid="<?= isset($errors['password']) ? 'true' : 'false' ?>"
+                        aria-describedby="register-password-help register-password-error register-password-strength"
+                        required />
+
+                    <p id="register-password-help">
+                        De 15 à 128 caractères. Les espaces sont autorisés.
+                    </p>
+
+                    <!-- Affiche uniquement le message d’erreur serveur. -->
+                    <p id="register-password-error">
+                        <?= htmlspecialchars($errors['password'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    </p>
+
+                    <!-- Conserve la zone d’estimation utilisée par zxcvbn. -->
                     <p id="register-password-strength"></p>
                     <button type="button" id="toggle-register-password" class="button button--secondary"
                         aria-controls="register-password" data-hide-label="Masquer le mot de passe">
@@ -303,8 +317,18 @@ if ($isPost) {
 
                 <div class="form-field">
                     <label for="register-password-confirm">Confirmation du mot de passe</label>
+                    <!-- Signale l’erreur sans réafficher la confirmation saisie. -->
                     <input type="password" id="register-password-confirm" name="password_confirmation"
-                        autocomplete="new-password" aria-describedby="register-password-feedback" required />
+                        autocomplete="new-password"
+                        aria-invalid="<?= isset($errors['password_confirmation']) ? 'true' : 'false' ?>"
+                        aria-describedby="register-password-confirm-error register-password-feedback" required />
+
+                    <!-- Affiche uniquement le message d’erreur serveur. -->
+                    <p id="register-password-confirm-error">
+                        <?= htmlspecialchars($errors['password_confirmation'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    </p>
+
+                    <!-- Conserve la zone de correspondance utilisée par JavaScript. -->
                     <p id="register-password-feedback"></p>
                     <button type="button" id="toggle-register-password-confirm" class="button button--secondary"
                         aria-controls="register-password-confirm"
