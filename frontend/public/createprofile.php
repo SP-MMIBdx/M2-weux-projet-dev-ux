@@ -110,7 +110,7 @@ if ($isPost) {
         <!-- Affiche l’erreur si la vérification du jeton CSRF a échoué. -->
         <?php if (isset($errors['csrf_token'])): ?>
             <p id="registration-error" role="alert">
-            <?= htmlspecialchars($errors['csrf_token'], ENT_QUOTES, 'UTF-8') ?>
+                <?= htmlspecialchars($errors['csrf_token'], ENT_QUOTES, 'UTF-8') ?>
             </p>
         <?php endif; ?>
 
@@ -148,13 +148,19 @@ if ($isPost) {
             <div class="form-panel">
                 <div class="form-field">
                     <label for="register-username">Nom d’utilisateur</label>
+                    <!-- Réaffiche la saisie normalisée et signale une éventuelle erreur serveur. -->
                     <input type="text" id="register-username" name="username" autocomplete="username" maxlength="24"
                         pattern="[A-Za-z0-9_\-]+" autocapitalize="none" spellcheck="false"
+                        value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>"
+                        aria-invalid="<?= isset($errors['username']) ? 'true' : 'false' ?>"
                         aria-describedby="register-username-help register-username-feedback" required />
                     <p id="register-username-help">
                         24 caractères maximum, lettres A–Z, chiffres, _ ou -, sans espace.
                     </p>
-                    <p id="register-username-feedback"></p>
+                    <!-- Affiche l’erreur PHP dans la zone également utilisée par JavaScript. -->
+                    <p id="register-username-feedback">
+                        <?= htmlspecialchars($errors['username'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    </p>
                 </div>
             </div>
 

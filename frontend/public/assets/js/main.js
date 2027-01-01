@@ -43,7 +43,8 @@ function setupUsernameValidation(inputId, feedbackId) {
     if (input.value.length > input.maxLength) {
       message = `Limite de ${input.maxLength} caractères dépassée.`;
     } else if (input.validity.patternMismatch) {
-      message = "Utilise uniquement des lettres A–Z, des chiffres, _ ou -, sans espace.";
+      message =
+        "Utilise uniquement des lettres A–Z, des chiffres, _ ou -, sans espace.";
     }
 
     // Une chaîne vide efface l’erreur personnalisée après correction.
@@ -58,14 +59,24 @@ function setupUsernameValidation(inputId, feedbackId) {
   }
 
   input.addEventListener("input", updateFeedback);
-  updateFeedback();
+
+  // Conserve l’erreur serveur au chargement ; la saisie actualisera le retour.
+  if (input.getAttribute("aria-invalid") !== "true") {
+    updateFeedback();
+  }
 }
 
 setupUsernameValidation("register-username", "register-username-feedback");
 setupUsernameValidation("login-username", "login-username-feedback");
 
 /** Compare les valeurs exactes de deux champs et actualise le retour à chaque saisie. */
-function setupFieldConfirmation(inputId, confirmationId, feedbackId, matchMessage, mismatchMessage) {
+function setupFieldConfirmation(
+  inputId,
+  confirmationId,
+  feedbackId,
+  matchMessage,
+  mismatchMessage,
+) {
   const input = document.getElementById(inputId);
   const confirmationInput = document.getElementById(confirmationId);
   const feedback = document.getElementById(feedbackId);
@@ -77,7 +88,8 @@ function setupFieldConfirmation(inputId, confirmationId, feedbackId, matchMessag
   /** N’affiche aucun message tant que la confirmation est vide. */
   function updateFeedback() {
     const confirmationValue = confirmationInput.value;
-    const message = input.value === confirmationValue ? matchMessage : mismatchMessage;
+    const message =
+      input.value === confirmationValue ? matchMessage : mismatchMessage;
     feedback.textContent = confirmationValue === "" ? "" : message;
   }
 
@@ -91,7 +103,7 @@ setupFieldConfirmation(
   "register-password-confirm",
   "register-password-feedback",
   "Les mots de passe correspondent.",
-  "Les mots de passe ne correspondent pas."
+  "Les mots de passe ne correspondent pas.",
 );
 
 setupFieldConfirmation(
@@ -99,7 +111,7 @@ setupFieldConfirmation(
   "register-email-confirm",
   "register-email-feedback",
   "Les adresses e-mail correspondent.",
-  "Les adresses e-mail ne correspondent pas."
+  "Les adresses e-mail ne correspondent pas.",
 );
 
 /** Compte les unités UTF-16, comme la limite native maxlength du champ. */
@@ -137,7 +149,9 @@ function setupTagSelection(group) {
 
   /** Recalcule le statut et l’état des boutons à partir des cases cochées. */
   function updateSelection() {
-    const count = group.querySelectorAll('input[type="checkbox"]:checked').length;
+    const count = group.querySelectorAll(
+      'input[type="checkbox"]:checked',
+    ).length;
     const label = count > 1 ? "options sélectionnées" : "option sélectionnée";
     counter.textContent = `${count} ${label}`;
     selectButton.disabled = count === checkboxes.length;
@@ -165,4 +179,6 @@ function setupTagSelection(group) {
   updateSelection();
 }
 
-document.querySelectorAll("#profile-interests, #profile-needs").forEach(setupTagSelection);
+document
+  .querySelectorAll("#profile-interests, #profile-needs")
+  .forEach(setupTagSelection);
