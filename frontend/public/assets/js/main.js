@@ -69,13 +69,14 @@ function setupUsernameValidation(inputId, feedbackId) {
 setupUsernameValidation("register-username", "register-username-feedback");
 setupUsernameValidation("login-username", "login-username-feedback");
 
-/** Compare les valeurs exactes de deux champs et actualise le retour à chaque saisie. */
+/** Compare deux champs, avec retrait périphérique optionnel pour les e-mails. */
 function setupFieldConfirmation(
   inputId,
   confirmationId,
   feedbackId,
   matchMessage,
   mismatchMessage,
+  trimWhitespace = false,
 ) {
   const input = document.getElementById(inputId);
   const confirmationInput = document.getElementById(confirmationId);
@@ -85,11 +86,22 @@ function setupFieldConfirmation(
     return;
   }
 
-  /** N’affiche aucun message tant que la confirmation est vide. */
+  /** Compare les valeurs traitées et reste silencieux si la confirmation est vide. */
   function updateFeedback() {
-    const confirmationValue = confirmationInput.value;
+    // Reproduit les caractères retirés par trim() avec PHP 8.3.
+    const edgeWhitespace = /^[ \t\n\r\0\v]+|[ \t\n\r\0\v]+$/g;
+
+    const inputValue = trimWhitespace
+      ? input.value.replace(edgeWhitespace, "")
+      : input.value;
+
+    const confirmationValue = trimWhitespace
+      ? confirmationInput.value.replace(edgeWhitespace, "")
+      : confirmationInput.value;
+
     const message =
-      input.value === confirmationValue ? matchMessage : mismatchMessage;
+      inputValue === confirmationValue ? matchMessage : mismatchMessage;
+
     feedback.textContent = confirmationValue === "" ? "" : message;
   }
 
@@ -112,6 +124,7 @@ setupFieldConfirmation(
   "register-email-feedback",
   "Les adresses e-mail correspondent.",
   "Les adresses e-mail ne correspondent pas.",
+  true, // Active le retrait périphérique uniquement pour les e-mails.
 );
 
 /** Compte les unités UTF-16, comme la limite native maxlength du champ. */

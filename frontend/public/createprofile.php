@@ -114,6 +114,24 @@ if ($isPost) {
         } else {
             // Applique le même traitement à la confirmation.
             $emailConfirmation = trim($submittedEmailConfirmation);
+
+            // Signale la première erreur : absence, longueur ou format.
+            if ($emailConfirmation === '') {
+                $errors['email_confirmation'] = 'Confirme ton adresse e-mail.';
+            } elseif (strlen($emailConfirmation) > 254) {
+                $errors['email_confirmation'] = 'La confirmation ne doit pas dépasser 254 caractères.';
+            } elseif (filter_var($emailConfirmation, FILTER_VALIDATE_EMAIL) === false) {
+                $errors['email_confirmation'] = 'Saisis une adresse e-mail de confirmation valide.';
+            }
+        }
+
+        // Compare les deux adresses uniquement si leurs validations ont réussi.
+        if (
+            !isset($errors['email']) &&
+            !isset($errors['email_confirmation']) &&
+            $email !== $emailConfirmation
+        ) {
+            $errors['email_confirmation'] = 'Les adresses e-mail ne correspondent pas.';
         }
     }
 }
@@ -143,7 +161,7 @@ if ($isPost) {
         <!-- Affiche l’erreur si la vérification du jeton CSRF a échoué. -->
         <?php if (isset($errors['csrf_token'])): ?>
             <p id="registration-error" role="alert">
-                <?= htmlspecialchars($errors['csrf_token'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($errors['csrf_token'], ENT_QUOTES, 'UTF-8') ?>
             </p>
         <?php endif; ?>
 
@@ -214,8 +232,18 @@ if ($isPost) {
 
                 <div class="form-field">
                     <label for="register-email-confirm">Confirmation de l’adresse e-mail</label>
+                    <!-- Réaffiche la confirmation et indique son état de validation serveur. -->
                     <input type="email" id="register-email-confirm" name="email_confirmation" autocomplete="email"
-                        aria-describedby="register-email-feedback" required />
+                        maxlength="254" value="<?= htmlspecialchars($emailConfirmation, ENT_QUOTES, 'UTF-8') ?>"
+                        aria-invalid="<?= isset($errors['email_confirmation']) ? 'true' : 'false' ?>"
+                        aria-describedby="register-email-confirm-error register-email-feedback" required />
+
+                    <!-- Affiche l’erreur PHP séparément du retour JavaScript de correspondance. -->
+                    <p id="register-email-confirm-error">
+                        <?= htmlspecialchars($errors['email_confirmation'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    </p>
+
+                    <!-- Réserve cette zone au retour de correspondance pendant la saisie. -->
                     <p id="register-email-feedback"></p>
                 </div>
             </div>
