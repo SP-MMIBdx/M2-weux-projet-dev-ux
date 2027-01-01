@@ -29,6 +29,9 @@ $isPost = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
 // Initialise le choix affiché dans le formulaire.
 $role = '';
 
+// Initialise le nom d’utilisateur affiché dans le formulaire.
+$username = '';
+
 // Utilise le rôle de l’URL uniquement lors de l’affichage initial.
 if (!$isPost) {
     $role = $_GET['role'] ?? '';
@@ -64,8 +67,24 @@ if ($isPost) {
             // Convertit le choix du formulaire en rôle utilisé côté serveur.
             $accountRole = $submittedRole === 'etudiant' ? 'student' : 'mentor';
         }
+
+        // Lit le nom d’utilisateur et refuse les valeurs absentes ou non textuelles.
+        $submittedUsername = $_POST['username'] ?? null;
+
+        if (!is_string($submittedUsername)) {
+            $errors['username'] = 'Saisis un nom d’utilisateur valide.';
+        } else {
+            // Normalise les lettres ASCII en minuscules sans supprimer les espaces.
+            $username = strtolower($submittedUsername);
+
+            // Exige de 1 à 24 caractères parmi les lettres ASCII, chiffres, _ et -.
+            if (preg_match('/\A[a-z0-9_-]{1,24}\z/', $username) !== 1) {
+                $errors['username'] = 'Utilise 1 à 24 caractères : lettres sans accent, chiffres, _ ou -, sans espace.';
+            }
+        }
     }
 }
+
 ?>
 
 <!-- Création de compte -->
@@ -91,7 +110,7 @@ if ($isPost) {
         <!-- Affiche l’erreur si la vérification du jeton CSRF a échoué. -->
         <?php if (isset($errors['csrf_token'])): ?>
             <p id="registration-error" role="alert">
-                <?= htmlspecialchars($errors['csrf_token'], ENT_QUOTES, 'UTF-8') ?>
+            <?= htmlspecialchars($errors['csrf_token'], ENT_QUOTES, 'UTF-8') ?>
             </p>
         <?php endif; ?>
 
