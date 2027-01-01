@@ -138,14 +138,41 @@ if ($isPost) {
         $submittedPassword = $_POST['password'] ?? null;
         $submittedPasswordConfirmation = $_POST['password_confirmation'] ?? null;
 
-        // Refuse un mot de passe absent ou non textuel.
+        // Vérifie le type et l’encodage avant la recherche de caractères de contrôle.
         if (!is_string($submittedPassword)) {
             $errors['password'] = 'Saisis un mot de passe valide.';
+        } elseif (!mb_check_encoding($submittedPassword, 'UTF-8')) {
+            $errors['password'] = 'Le mot de passe doit être un texte UTF-8 valide.';
+        } elseif (preg_match('/\p{Cc}/u', $submittedPassword) !== 0) {
+            $errors['password'] = 'Le mot de passe ne doit pas contenir de caractères de contrôle.';
+        } else {
+            // Compte les points de code Unicode après validation du texte.
+            $passwordLength = mb_strlen($submittedPassword, 'UTF-8');
+
+            // Applique les limites convenues sans modifier le mot de passe.
+            if ($passwordLength < 15) {
+                $errors['password'] = 'Utilise au moins 15 caractères.';
+            } elseif ($passwordLength > 128) {
+                $errors['password'] = 'Le mot de passe ne doit pas dépasser 128 caractères.';
+            }
         }
 
-        // Contrôle séparément le type de la confirmation.
+        // Vérifie le type, l’encodage et les caractères de contrôle de la confirmation.
         if (!is_string($submittedPasswordConfirmation)) {
             $errors['password_confirmation'] = 'Confirme ton mot de passe.';
+        } elseif (!mb_check_encoding($submittedPasswordConfirmation, 'UTF-8')) {
+            $errors['password_confirmation'] = 'La confirmation doit être un texte UTF-8 valide.';
+        } elseif (preg_match('/\p{Cc}/u', $submittedPasswordConfirmation) !== 0) {
+            $errors['password_confirmation'] = 'La confirmation ne doit pas contenir de caractères de contrôle.';
+        }
+
+        // Compare les valeurs exactes uniquement si les deux champs sont sans erreur.
+        if (
+            !isset($errors['password']) &&
+            !isset($errors['password_confirmation']) &&
+            $submittedPassword !== $submittedPasswordConfirmation
+        ) {
+            $errors['password_confirmation'] = 'Les mots de passe ne correspondent pas.';
         }
     }
 }

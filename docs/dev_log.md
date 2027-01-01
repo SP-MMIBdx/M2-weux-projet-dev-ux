@@ -52,6 +52,10 @@ Pendant la journée, ajouter seulement des points courts. En fin de journée, St
 
 - Premier bloc mot de passe saisi par Steve : lecture des deux valeurs et rejet des absentes/non textuelles, dans la branche CSRF valide, sans transformation/session/réaffichage. Steve rapporte lint et affichage normal réussis ; IA relit placement/commentaires, ajoute sur demande une ligne vide, lint et `git diff --check` réussis. UTF-8, contrôles, longueur, concordance, raccordement des erreurs et tests HTTP restent à faire ; aucune écriture BDD ni hachage. Checkpoint à commiter par Steve.
 
+- Mots de passe — UTF-8/contrôles : Steve saisit `mb_check_encoding` puis refus Unicode `Cc` après le contrôle de type, indépendamment pour les deux champs ; contenu inchangé. Steve rapporte lint et affichage normal ; IA confirme placement/commentaires, lint et `git diff --check` réussis. Aucun test HTTP de ces nouveaux cas à ce stade ; longueur et concordance restent à implémenter, aucune écriture ni hachage.
+
+- Mots de passe — longueur/concordance : Steve ajoute le comptage Unicode après les contrôles du texte, limites 15–128 sur le mot de passe principal et comparaison exacte uniquement si les deux champs sont sans erreur. Pas de longueur dupliquée sur confirmation ; aucun contenu modifié ni réaffiché. Steve rapporte lint/affichage normal ; IA relit ordre/commentaires, corrige sur demande indentation/ligne vide du comparateur, lint et `git diff --check` réussis. Erreurs HTML et tests comportementaux restent à faire ; pas de hachage/écriture BDD.
+
 | Période | Résultat et éléments de vérification |
 | --- | --- |
 | Octobre — prototype et migration PHP | Huit écrans, SVG et composants CSS construits depuis les wireframes ; migration vers inclusions privées et racine `frontend/public/`. Lint/rendu/liens et essais ciblés de navigation, clavier et largeurs 320/375/768/1280 px consignés dans l'archive. Ces résultats ne valent pas recette de la version actuelle. |
