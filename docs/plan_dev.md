@@ -2,7 +2,7 @@
 
 ## Priorités actuelles
 
-1. Clore P1 : revoir dans le navigateur les erreurs serveur après POST, les valeurs non sensibles conservées et les annonces accessibles ; convenir du retour de succès de validation seule avant activation délibérée de la soumission. Les six champs et le contrôle CSRF sont implémentés, avec essais ciblés consignés dans le journal.
+1. Clore P1 : revue POST et navigation clavier effectuées. Convenir du retour de succès de validation seule avant activation délibérée de la soumission. Les six champs et le contrôle CSRF sont implémentés, avec essais ciblés consignés dans le journal.
 2. Construire ensuite le compte non vérifié, la vérification d’e-mail, les sessions et le profil persistant (P2–P5).
 3. Concevoir la table de parrainage avant les traitements de demandes (P6), sans bloquer le parcours compte/profil.
 4. Différer publication et choix d’hébergement jusqu’au [checkpoint local](plan_php.md#checkpoint-avant-déploiement).
@@ -11,7 +11,7 @@ Le [plan PHP](plan_php.md) est un document temporaire pour l’échange avec Del
 
 ### Prochain incrément et arbitrages
 
-Point de reprise : checkpoint `f5b0959` sur main, propre avant consolidation du 01/01. Session anonyme/CSRF et validation des six champs sont implémentés ; aucun compte créé, bouton désactivé. Revue navigateur après POST et réponse de succès de validation seule restent à convenir/vérifier. `connectDatabase()` existe ; droits applicatifs inchangés, limités aux villes. Garder les traitements avant le rendu et préciser les fonctions privées au moment utile.
+Point de reprise : checkpoint `f5b0959` sur main, propre avant consolidation du 01/01. Session anonyme/CSRF et validation des six champs sont implémentés ; aucun compte créé, bouton désactivé. Revue POST et clavier consignée dans le journal. Réponse de succès de validation seule à convenir. `connectDatabase()` existe ; droits applicatifs inchangés, limités aux villes. Garder les traitements avant le rendu et préciser les fonctions privées au moment utile.
 
 Pour la clôture de P1, s’appuyer sur les règles de la spécification et les résultats du journal sans refaire les incréments validés. Tester les retours du formulaire dans le navigateur ; ne jamais restituer les mots de passe. Après une future écriture réussie, prévoir une redirection pour éviter la répétition du POST.
 
@@ -33,7 +33,7 @@ Références : [règles produit et diagramme](documentation_technique.md), [SQL 
 | zxcvbn-ts — revue du 23/11 | Avant vraies inscriptions : mise à jour ciblée du cœur pour les défauts de score signalés, réactivité sur entrées complexes et notice MIT manquante de dictionary-compression. Aucune urgence de sécurité indiquée par cette revue datée ; contrôle des avis lors des mises à jour/déploiement et environ mensuellement pendant le développement actif. |
 | Retour Delmas du 14/10 | Revoir avec Steve ARIA/nom de navigation, classes/IDs, présentation des liens, curseurs et pseudo-éléments selon le code actuel. Mermaid, variables d'espacement, retrait du soulignement au survol `.button` et inclusions PHP déjà réalisés ; conserver le focus. Pas de rework global décidé. |
 | Navigation et UI | Définir variantes visiteur/étudiant/parrain avec les sessions ; destinations Démarches/mentions légales et éventuels écrans détail, demandes ou récupération d'accès selon besoin. Position du footer sur pages courtes, persistance mobile et avatar de navigation restent des pistes. Aucun burger sans contenu utile. |
-| Recette | Refaire les essais pertinents après changement : responsive, clavier/focus, annonces, contrastes, mouvements réduits et navigateurs/appareils. Palette Lilas & Citron appliquée le 08/12 ; pas de validation globale des contrastes rapportée. |
+| Recette | Prévoir une revue d’accessibilité des huit pages, notamment les annonces au lecteur d’écran après POST et pendant la saisie. Steve reporte ce contrôle à la recette globale. Refaire les essais pertinents après changement : responsive, clavier/focus, annonces, contrastes, mouvements réduits et navigateurs/appareils. Palette Lilas & Citron appliquée le 08/12 ; pas de validation globale des contrastes rapportée. |
 | Hébergement et e-mails | Publication différée jusqu’au checkpoint local et aux contrôles du [plan PHP](plan_php.md#checkpoint-avant-déploiement). Choix Azraël/Vercel à évaluer ensuite, dont compatibilité PHP/MySQL et suivi des versions/différences. [Guide officiel Azraël](https://azrael.sha.univ-poitiers.fr/~ydelmas/documents/poly-azrael.html) à vérifier si retenu. L’envoi des e-mails doit être testé localement avant validation de P3. |
 
 Les anciennes remarques sont des pistes à réévaluer, pas des défauts automatiquement présents. Les demandes fonctionnelles sont détaillées dans la documentation technique ; le tableau sert de suivi sans recopier la spécification.
@@ -154,7 +154,7 @@ Référence pédagogique : Yannis Delmas, *Méthode de développement d’applic
 - Conserver le rôle de formateur de l’IA : expliquer l’utilité du fichier, ses appelants et ses dépendances, puis les premiers exemples ligne par ligne par petits blocs. Steve les saisit et vérifie le résultat avant de poursuivre, sauf demande explicite contraire. Expliquer les compromis et revenir sur les mécanismes incertains avant de les étendre.
 - Garder la stack simple, la mise en page mobile-first et le HTML sémantique. Utiliser les principes WCAG/RGAA comme références de vérification, sans déclarer une conformité à partir de quelques attributs ARIA.
 - Après chaque étape, distinguer relecture du code, contrôles automatiques et essais navigateur. Indiquer ce qui a été vérifié, par qui, et ce qui reste à tester. L’accord de l’IA n’est pas une recette fonctionnelle ou utilisateur.
-- Préférence de Steve du 29/10 : annoncer explicitement le début et la fin des essais navigateur, afficher le navigateur intégré pour qu’il puisse suivre dans le panneau Browser. Distinguer ces essais des lectures de source/simulations sans interface visible ; conserver l’onglet si Steve le demande. Utiliser Chrome lorsqu’il le demande explicitement.
+- Steve privilégie les essais dans son navigateur et communique les résultats. Pour les essais effectués par l’IA : annoncer explicitement le début et la fin des essais navigateur, afficher le navigateur intégré pour qu’il puisse suivre dans le panneau Browser. Distinguer ces essais des lectures de source/simulations sans interface visible ; conserver l’onglet si Steve le demande. Utiliser Chrome lorsqu’il le demande explicitement.
 - Ne pas inclure de secrets ni de données personnelles réelles dans les exemples, échanges ou documents partagés. Les responsabilités, choix et validations restent humains ; les contributions IA sont déclarées.
 
 Pour chaque page ou comportement, préparer une courte liste de critères : contenu attendu, actions et destinations, état de maquette ou fonctionnel, petites/grandes largeurs, navigation clavier et labels, états d’erreur pertinents. Les critères non vérifiés restent ouverts. Une revue avec l’équipe et des utilisateurs représentatifs complétera les contrôles de développement.

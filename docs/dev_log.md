@@ -12,7 +12,14 @@ Pendant la journée, ajouter seulement des points courts. En fin de journée, St
 
 - Correction JS demandée à l’IA : déclaration de fonction imbriquée et accolade manquante après consignes de saisie fragmentées ; helper réparé avec un ID d’erreur serveur facultatif, message PHP conservé à l’initialisation, retour périmé effacé à la saisie et état invalide actualisé. Appel mots de passe et bouton désactivé inchangés. Syntaxe JS/espaces Git réussis ; 28 cas sur script réel avec DOM simulé et régression username réussis. Navigateur visible : page GET et saisie sans erreur console ; onglet devenu indisponible avant reprise manuelle, nouvelle soumission POST encore à effectuer pour confirmer la disparition du doublon. Explication détaillée hors dépôt ; aucun PHP, SQL, staging ou commit modifié/effectué par l’IA.
 
+- Retest navigateur après commit `f59eb13` : Steve soumet le cas préparé ; IA confirme une seule erreur PHP de mismatch e-mail, zone JS vide, deux mots de passe vides et sans value. Correction de la confirmation : erreur PHP effacée, correspondance JS unique et aria-invalid=false ; nouvelle différence : mismatch JS unique, aria-invalid=true, zone PHP toujours vide. Bouton désactivé et aucune erreur console capturée ; aucune nouvelle soumission par l’IA, aucun code applicatif/SQL modifié. Annonces lecteur d’écran encore non testées.
+
+- IA, navigateur intégré après POST : Tab/Maj+Tab dans l’ordre des six champs et des deux boutons de visibilité, saut du bouton désactivé vers Connexion. Focus visible vérifié sur la confirmation e-mail, six références de description résolues. Retour JS e-mail et erreur PHP mot de passe sans région dynamique. Annonces vocales à vérifier au lecteur d’écran avant activation.
+
+- Steve reporte les annonces vocales à la revue d’accessibilité des huit pages et privilégie les essais dans son navigateur. IA : plan actualisé. Annonces non testées, soumission désactivée.
+
 ## Jalons et limites conservés
+
 
 | Période | Résultat et éléments de vérification |
 | --- | --- |
