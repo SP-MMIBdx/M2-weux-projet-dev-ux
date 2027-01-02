@@ -6,6 +6,12 @@ Le [plan](plan_dev.md) centralise le travail restant, la [documentation techniqu
 
 Pendant la journée, ajouter seulement des points courts. En fin de journée, Steve et la planification consolident les entrées en une ligne datée dans la table ci-dessous, en gardant décisions, auteurs, résultats et limites utiles. L'archive est historique ; ne pas y déplacer les nouvelles répétitions. Les fiches d'apprentissage détaillées restent hors dépôt.
 
+## Points du 02/01/2027 — en cours de journée
+
+- Revue POST navigateur visible, sans modification applicative : IA prépare des valeurs de test, Steve soumet manuellement ; IA constate les erreurs serveur de confirmation e-mail et de longueur du mot de passe, rôle Parrain conservé, username normalisé et deux e-mails conservés. Deux mots de passe vides et sans attribut value vérifiés ; états invalides attendus, bouton toujours désactivé. Problème trouvé : message de mismatch e-mail affiché deux fois (paragraphes PHP et JS), à corriger avant activation. Valeurs relues par capture car masquées dans le DOM de contrôle ; annonces lecteur d’écran non testées. Aucune écriture BDD ni changement de code applicatif.
+
+- Correction JS demandée à l’IA : déclaration de fonction imbriquée et accolade manquante après consignes de saisie fragmentées ; helper réparé avec un ID d’erreur serveur facultatif, message PHP conservé à l’initialisation, retour périmé effacé à la saisie et état invalide actualisé. Appel mots de passe et bouton désactivé inchangés. Syntaxe JS/espaces Git réussis ; 28 cas sur script réel avec DOM simulé et régression username réussis. Navigateur visible : page GET et saisie sans erreur console ; onglet devenu indisponible avant reprise manuelle, nouvelle soumission POST encore à effectuer pour confirmer la disparition du doublon. Explication détaillée hors dépôt ; aucun PHP, SQL, staging ou commit modifié/effectué par l’IA.
+
 ## Jalons et limites conservés
 
 | Période | Résultat et éléments de vérification |

@@ -77,17 +77,23 @@ function setupFieldConfirmation(
   matchMessage,
   mismatchMessage,
   trimWhitespace = false,
+  serverErrorId = null,
 ) {
   const input = document.getElementById(inputId);
   const confirmationInput = document.getElementById(confirmationId);
   const feedback = document.getElementById(feedbackId);
 
+  // Le paragraphe serveur est facultatif, notamment pour les mots de passe.
+  const serverError = serverErrorId
+    ? document.getElementById(serverErrorId)
+    : null;
+
   if (!input || !confirmationInput || !feedback) {
     return;
   }
 
-  /** Compare les valeurs traitées et reste silencieux si la confirmation est vide. */
-  function updateFeedback() {
+  /** Actualise la correspondance et retire une erreur serveur périmée après saisie. */
+  function updateFeedback(event = null) {
     // Reproduit les caractères retirés par trim() avec PHP 8.3.
     const edgeWhitespace = /^[ \t\n\r\0\v]+|[ \t\n\r\0\v]+$/g;
 
@@ -102,12 +108,24 @@ function setupFieldConfirmation(
     const message =
       inputValue === confirmationValue ? matchMessage : mismatchMessage;
 
+    // Une saisie rend le retour serveur précédent obsolète pour cette confirmation.
+    if (event && serverError) {
+      serverError.textContent = "";
+      const isInvalid =
+        !confirmationInput.validity.valid || inputValue !== confirmationValue;
+      confirmationInput.setAttribute("aria-invalid", isInvalid ? "true" : "false");
+    }
+
     feedback.textContent = confirmationValue === "" ? "" : message;
   }
 
   input.addEventListener("input", updateFeedback);
   confirmationInput.addEventListener("input", updateFeedback);
-  updateFeedback();
+
+  // Après POST, conserve le message PHP sans ajouter un second message identique.
+  if (!serverError || serverError.textContent.trim() === "") {
+    updateFeedback();
+  }
 }
 
 setupFieldConfirmation(
@@ -125,6 +143,7 @@ setupFieldConfirmation(
   "Les adresses e-mail correspondent.",
   "Les adresses e-mail ne correspondent pas.",
   true, // Active le retrait périphérique uniquement pour les e-mails.
+  "register-email-confirm-error",
 );
 
 /** Compte les unités UTF-16, comme la limite native maxlength du champ. */
